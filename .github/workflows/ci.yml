@@ -1,0 +1,126 @@
+# CI (build plan Sprint 0.7): lint -> type check -> tests, against real Postgres + Redis.
+# Then the Compose smoke test: the whole stack must come up healthy from a clean checkout.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/backend
+    services:
+      postgres:
+        image: postgres:18.7-alpine
+        env:
+          POSTGRES_DB: restaurant
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U app -d restaurant"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:8.6.9-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      DJANGO_SECRET_KEY: ci-only-not-a-secret
+      DJANGO_ALLOWED_HOSTS: localhost,.localhost
+      DATABASE_URL: postgres://app:ci-only@localhost:5432/restaurant
+      REDIS_URL: redis://localhost:6379/0
+      CACHE_URL: redis://localhost:6379/1
+      CELERY_BROKER_URL: redis://localhost:6379/2
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Django checks
+        run: |
+          uv run python manage.py check
+          uv run python manage.py makemigrations --check --dry-run
+      - name: Tests
+        run: uv run pytest --cov=common --cov=apps --cov-report=term-missing
+      - name: OpenAPI schema is current
+        run: |
+          uv run python manage.py spectacular --urlconf config.urls_tenant \
+            --file openapi.yaml --validate --fail-on-warn
+          git diff --exit-code -- openapi.yaml || {
+            echo "::error::openapi.yaml is stale. Regenerate it (see README) and commit."; exit 1; }
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/frontend/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: apps/frontend/pnpm-lock.yaml
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: API types match the OpenAPI schema
+        run: |
+          pnpm gen:api
+          git diff --exit-code -- lib/api/schema.d.ts || {
+            echo "::error::lib/api/schema.d.ts is stale. Run 'pnpm gen:api' and commit."; exit 1; }
+      - name: Lint
+        run: pnpm lint
+      - name: Type check
+        run: pnpm typecheck
+      - name: Tests
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+
+  compose:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create .env with throwaway secrets
+        run: |
+          pw=$(openssl rand -hex 16)
+          sed -e "s|^DJANGO_SECRET_KEY=.*|DJANGO_SECRET_KEY=$(openssl rand -hex 32)|" \
+              -e "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$pw|" \
+              -e "s|^DATABASE_URL=.*|DATABASE_URL=postgres://app:$pw@db:5432/restaurant|" \
+              -e "s|^S3_SECRET_KEY=.*|S3_SECRET_KEY=$(openssl rand -hex 20)|" \
+              .env.example > .env
+      - name: Start the stack and wait for every health check
+        run: docker compose up -d --build --wait --wait-timeout 300
+      - name: Smoke test through the proxy
+        run: scripts/smoke.sh
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

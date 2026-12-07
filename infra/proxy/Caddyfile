@@ -1,0 +1,42 @@
+# Local reverse proxy (PRD §6.2, §21.2).
+#   /api/*  -> Django (tenant resolved by django-tenants from the original Host)
+#   /*      -> Next.js
+# Caddy passes the original Host header through unchanged, so Django does not need
+# USE_X_FORWARDED_HOST. Production adds wildcard TLS (Caddyfile.prod, later sprint).
+
+{
+	admin off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+(security_headers) {
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+	}
+}
+
+{$SITE_ADDRESSES} {
+	import security_headers
+	encode zstd gzip
+	log {
+		output stdout
+		format json
+	}
+
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		reverse_proxy {$FRONTEND_UPSTREAM}
+	}
+}

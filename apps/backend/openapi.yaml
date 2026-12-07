@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Restaurant OS API
+  version: 1.0.0
+  description: Tenant API. The tenant is resolved from the request host.
+paths: {}
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - code
+          - message
+          - details
+          - request_id
+          properties:
+            code:
+              type: string
+              example: invalid_transition
+            message:
+              type: string
+            details:
+              type: object
+              additionalProperties: true
+            request_id:
+              type: string
+              nullable: true

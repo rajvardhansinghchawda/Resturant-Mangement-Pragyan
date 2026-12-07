@@ -1,0 +1,51 @@
+[project]
+name = "restaurant-os-backend"
+version = "0.1.0"
+description = "Restaurant OS API (Django + DRF + django-tenants)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django==5.2.20",
+    "djangorestframework==3.18.3",
+    "django-tenants==4.1.3",
+    "drf-spectacular==0.30.0",
+    "django-filter==26.2",
+    "django-environ==0.14.0",
+    "psycopg[binary]==3.3.9",
+    "redis==8.2.0",
+    "celery==5.7.0",
+    "gunicorn==27.0.1",
+    "whitenoise==6.12.0",
+    "python-json-logger==4.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-django==4.14.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["**/migrations/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF"]
+ignore = [
+    "RUF012", # mutable class attrs are the Django/DRF idiom (Meta, permission_classes)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"config/settings/*.py" = ["S105", "F405", "F403"]
+
+[tool.pytest.ini_options]
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+# --ds on the command line beats a DJANGO_SETTINGS_MODULE env var (e.g. from .env).
+addopts = "-ra --strict-markers --ds=config.settings.test"

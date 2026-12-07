@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from the Desi Rasoi demo (PRD §5.5, §17.3).
+ * Tenant branding overrides --tenant-accent at runtime (from /tenant/context, Sprint 1);
+ * it falls back to the default green.
+ */
+@theme {
+  --color-ink: #172b2b;
+  --color-muted: #718181;
+  --color-line: #e5ece8;
+  --color-paper: #f5f7f4;
+  --color-green: #155e4b;
+  --color-green2: #1f8066;
+  --color-mint: #e8f4ee;
+  --color-lime: #d8efb4;
+  --color-sidebar: #123d32;
+  --color-orange: #df8a35;
+  --color-orange-bg: #fff3e4;
+  --color-red: #c84d46;
+  --color-red-bg: #fff0ee;
+  --color-blue: #4e7fa7;
+  --color-accent: var(--tenant-accent, #155e4b);
+
+  --radius-card: 16px;
+  --radius-button: 10px;
+  --radius-input: 9px;
+
+  --shadow-card: 0 8px 28px rgba(25, 55, 43, 0.06);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --breakpoint-tablet: 760px;
+  --breakpoint-desktop: 1050px;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-green2);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
