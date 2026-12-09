@@ -295,6 +295,39 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
+- Commit: ee13073404f49a476398228da26f87f15376d88b (`docs: update project memory after sprints explanation`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; uncommitted Sprint 1 WIP remains unstaged.
+
+**Notes**
+- Uncommitted Sprint 1 working-tree files remain intentionally unstaged.
+
+### 2026-12-09 22:22
+
+**User Request**
+> Explain everything built in Sprint 1 and how to manually test it (`muje sprint 1 me kya kya bana hai vo batao meko uske manully test bhi karna hai kyuki`).
+
+**Exploration**
+- Checked `docker compose -f "restaurant-saas/docker-compose.yml" ps -a`: all 10 containers (`backend`, `beat`, `db`, `frontend`, `mailpit`, `proxy`, `redis`, `storage`, `worker`, plus `migrate` exited 0) are running and healthy.
+- Read `restaurant-saas/scripts/smoke.sh` to verify exact headers (`Host`, `Referer`, `X-CSRFToken`), cookies (`csrftoken`, `sessionid`), and endpoints used in manual verification.
+- Referenced `docs/sprints/SPRINT_1.md`, `docs/DEVELOPMENT.md`, `docs/API_CONTRACT.md`, `docs/AUTH_AND_PERMISSIONS.md`, and `memory.md` dev accounts.
+
+**Work Done**
+- Prepared a complete inventory of Sprint 1 deliverables (Browser UI vs API-only vs CLI/Worker) and a step-by-step manual testing guide for browser, Swagger/`curl.exe` (Windows PowerShell), Mailpit, and Docker CLI.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 22:22` interaction entry.
+
+**Verification**
+- Verified live Docker Compose service health (`ps -a`) and `scripts/smoke.sh` contents; no application code modified.
+
+**Response**
+- Listed everything built in Sprint 1 and gave step-by-step manual test instructions using the currently running Docker stack and existing dev accounts (`desirasoi`, `testcafe`).
+
+**Git**
+- Branch: main
 - Commit: pending
 - Push: pending
 - Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1 WIP)
