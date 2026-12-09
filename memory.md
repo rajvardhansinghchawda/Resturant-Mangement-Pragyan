@@ -9,7 +9,12 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 - **Backend**: Django 5.2 LTS + Django REST Framework + `django-tenants`, Celery (worker + beat), PostgreSQL 18, Redis 8, SeaweedFS (S3-compatible dev object storage), Mailpit (dev email capture).
 - **Frontend**: Next.js 16 (App Router, strict TypeScript, Tailwind CSS 4), Vitest, `openapi-typescript` generated API types (`apps/frontend/lib/api/schema.d.ts`).
 - **Reverse Proxy & Infra**: Caddy (`infra/proxy/Caddyfile`), Docker Compose (`docker-compose.yml`), GitHub Actions CI (`.github/workflows/ci.yml`).
-- **Docs & Planning**: Architecture Decision Records in `docs/ADR/` (`0001`–`0007`), build/test tracking in `docs/BUILD_STATUS.md`, plus product/planning docs (`Competitor Analysis — Restaurant OS.md`, `PRD — Multi-Tenant Restaurant Management SaaS (1).md`, `Restaurant_OS_Phase1_Core_POS_Build_Plan.md`).
+- **Docs & Planning**:
+  - Architecture Decision Records in `docs/ADR/` (`0001`–`0010`).
+  - Sprint reports in `docs/sprints/` (`SPRINT_0.md`, `SPRINT_1.md`).
+  - Access-control guide `docs/AUTH_AND_PERMISSIONS.md`.
+  - Build/test tracking in `docs/BUILD_STATUS.md`.
+  - Product/planning docs at the repo root (`Competitor Analysis — Restaurant OS.md`, `PRD — Multi-Tenant Restaurant Management SaaS (1).md`, `Restaurant_OS_Phase1_Core_POS_Build_Plan.md`).
 
 ## Important Decisions
 
@@ -17,24 +22,40 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 - Monetary values use `Decimal` on the backend and integer paise (`BigInt`) on the frontend (serialized as strings over the API).
 - Uniform error payload shape (`common/errors.py`) and paginated list endpoints.
 - Tenant resolution strictly from hostname; cross-tenant IDs return 404.
-- Detailed ADRs are maintained in `docs/ADR/0001` through `0007`.
+- Detailed ADRs are maintained in `docs/ADR/0001` through `0010`.
+- Sprint 1:
+  - Roles, permission codes (`apps/tenant/access/catalog.py`), outlet access and manager PINs live in each tenant schema (ADR 0008). `TenantMembership` (user, tenant, role, status) lives in the public schema.
+  - Manager approval is one step, inside the action's own request, via `authorize()` (ADR 0009).
+  - The frontend reads the session in the browser through `SessionProvider` (ADR 0010).
+  - Every tenant endpoint uses `IsTenantMember` + `HasPermission` and must be listed in `tests/test_role_matrix.py`.
+  - The audit log is append-only (Django guard plus a Postgres trigger).
 
 ## Current State
 
 - Sprint 0 (Foundation) is marked complete locally in `docs/BUILD_STATUS.md`.
-- Repository inside `restaurant-saas/` is initialized and pushed to GitHub remote `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git` on branch `main` (initial commit `935ee72`).
-- Local Docker Compose stack (`restaurant-os`) is running with healthy `frontend` (Next.js 16.5.1), `proxy` (Caddy on port 80), `backend`, `db`, `redis`, `storage`, `worker`, `beat`, and `mailpit`; working tree also contains uncommitted local Sprint 1 backend changes.
+- Sprint 1 (tenancy, auth, roles) is implemented and its gate passed locally on 2026-12-09:
+  - Backend: 276 tests, 95% coverage; ruff, strict mypy, migrations and OpenAPI checks clean.
+  - Frontend: 65 tests; lint, typecheck and the production build pass.
+  - Two-tenant smoke test passes.
+- Sprint 1 is **uncommitted** in the working tree.
+- Repository inside `restaurant-saas/` is pushed to GitHub remote `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git` on branch `main` (commits `935ee72`, `e1a5126`).
+- Local Docker Compose stack (`restaurant-os`) runs all ten services healthy.
+- Dev database has tenants `desirasoi` and `testcafe`:
+  - Owners `owner@<slug>.test`, dev password `dev-owner-pass-123`.
+  - Desi Rasoi also has dev cashier `cashier@desirasoi.test` / `asha-cashier-pass-42`, created while verifying the invite flow.
 
 ## Known Issues
 
-- GitHub Actions CI workflow (`.github/workflows/ci.yml`) has not yet been run on GitHub prior to this initial push.
-- On the local Windows development machine, a Windows Application Control policy blocks native Python extension DLLs and Next.js's SWC binary, so backend commands and `next build`/`next dev` run inside Docker (noted in `docs/BUILD_STATUS.md`).
-- Sprint 1+ features (tenant provisioning, tenant-bound sessions, auth/roles, POS/KOT modules) are not yet implemented.
+- GitHub Actions CI has not run on GitHub since the `setup-uv` tag fix; Sprint 1 has not run on CI at all.
+- On the local Windows development machine, a Windows Application Control policy blocks native Python extension DLLs and Next.js's SWC binary. Backend commands and `next build`/`next dev` therefore run inside Docker (noted in `docs/BUILD_STATUS.md`).
+- Host `python` is blocked too and hangs when piped stdin; use the backend container (`docker compose exec -T backend python …`).
+- Sprint 1 screens have not been clicked through in a real browser (verified by component tests, the build, HTTP checks and curl API flows).
 
 ## Pending Work
 
-- Verify GitHub Actions CI execution after the initial push to `main`.
-- Implement Sprint 1: tenancy provisioning, auth and roles, tenant-bound sessions, permission classes, audit events, and frontend login/navigation.
+- Commit and push Sprint 1 (when the user asks); confirm all three CI jobs pass; record the run in `docs/BUILD_STATUS.md`.
+- Sprint 2: restaurant profile, outlets in full, areas/tables, kitchen stations, tax configuration, invoice series, outlet settings, menu.
+- Screens still missing: staff management and setting a PIN (APIs exist); the superadmin UI is LATER.
 
 ## Interaction History
 
@@ -110,3 +131,111 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Notes**
 - Do not stage unrelated local Sprint 1 backend WIP changes when committing `memory.md`.
+
+### 2026-12-08 – 2026-12-09 (Sprint 1)
+
+**User Request**
+> "start with sprint 1 / mention what you do in docs so any one who read can have understand and have proper knowledge" (build plan Sprint 1, tasks 1.1–1.8).
+
+**Exploration**
+- Read the build plan Sprint 1 section, §3 roles table, §5 edge cases T1–T12, and PRD AUTH-01…12 and ISO-1…9.
+- Read the Sprint 0 code and docs to follow their conventions.
+- Read the bundled Next.js 16 docs (auth with Cache Components, `useSearchParams`, `useRouter`) before writing frontend code.
+
+**Work Done**
+- Backend, task by task:
+  - 1.1 Provisioning service, command, Celery task and superadmin API.
+  - 1.2 Memberships, outlet access, the permission catalogue and role seeding, plus the staff API.
+  - 1.3 Sign-in, password and session endpoints with tenant-bound DB sessions and login lockout.
+  - 1.4 DRF permission classes.
+  - 1.5 Manager PIN and `authorize()`.
+  - 1.6 Append-only tenant and platform audit logs.
+  - 1.7 Tests: ISO-1/5/6, the role matrix and more.
+- Frontend (1.8):
+  - Login, forgot-password and reset-password pages.
+  - `SessionProvider` with `useSession` / `useCan`.
+  - Permission-aware sidebar and user menu with logout.
+  - 401 → `/login?next=`, 423 suspended screen, 403 states.
+- CI and smoke: CI provisions two tenants; `scripts/smoke.sh` checks the two-tenant gate when `SMOKE_PASSWORD` is set.
+- Docs:
+  - `docs/sprints/SPRINT_1.md` and `docs/AUTH_AND_PERMISSIONS.md`.
+  - ADRs 0008–0010; ADR 0002 and ADR 0003 updated.
+  - ARCHITECTURE, API_CONTRACT, DEVELOPMENT, docs/README, root README, BUILD_STATUS.
+
+**Verification**
+- Backend in container: ruff, format, mypy (95 files), `check`, `makemigrations --check`, spectacular (no warnings, schema unchanged); pytest 276 passed, 95% coverage.
+- Frontend natively: gen:api unchanged, lint 0, typecheck 0, Vitest 65 passed; `docker compose build frontend` succeeded (5 static routes).
+- Smoke test with `SMOKE_PASSWORD`: 10/10 ok, including `401 session_tenant_mismatch` across tenants.
+- Invite flow through the real worker and Mailpit verified with curl.
+
+**Git**
+- Branch: main. Nothing committed or pushed (user did not ask).
+
+**Notes**
+- `transaction.on_commit` callbacks are run immediately in tests by an autouse fixture in `tests/conftest.py`.
+- Deleting the dev DB volume was refused as destructive. Schema fixes are always new migrations, never a reset.
+
+### 2026-12-09 21:56
+
+**User Request**
+> Read and thoroughly analyze `restaurant-saas/docs` (`note: no commit`).
+
+**Exploration**
+- Read all 18 markdown files inside `restaurant-saas/docs/`:
+  - Core guides: `README.md`, `ARCHITECTURE.md`, `API_CONTRACT.md`, `AUTH_AND_PERMISSIONS.md`, `DEVELOPMENT.md`, `BUILD_STATUS.md`.
+  - Sprint reports: `sprints/SPRINT_0.md`, `sprints/SPRINT_1.md`.
+  - ADRs: `ADR/0001-stack-versions.md` through `ADR/0010-frontend-session-in-browser.md`.
+- Checked `git -C "restaurant-saas" status -s` and `git -C "restaurant-saas" log -n 3 --oneline`: confirmed `main` is at `e1a5126` with uncommitted Sprint 1 working-tree changes.
+
+**Work Done**
+- Synthesized architecture, multi-tenancy isolation, auth/RBAC/PIN/audit flows, API/money/timezone contracts, ADR decisions, Sprint 0–1 status, open gaps, and Sprint 2 readiness for the user.
+
+**Files Changed**
+- `memory.md`
+  - Recorded this documentation analysis interaction in `Interaction History`.
+
+**Verification**
+- Read-only documentation analysis; no code or config modified and no test commands run.
+
+**Response**
+- Delivered a structured, comprehensive analysis of all 18 files in `restaurant-saas/docs/` covering architecture, ADRs, security/auth model, API & financial rules, Sprint 0/1 progress, known gaps/risks, and next steps.
+
+**Git**
+- Branch: main (head `e1a5126`)
+- Commit: none (user explicitly requested `note: no commit`)
+- Push: none
+- Status: Sprint 1 WIP + `memory.md` remain uncommitted in `restaurant-saas/`
+
+**Notes**
+- Key pre-Sprint-2/4 items highlighted from docs: push & verify GitHub CI (including `setup-uv@v10.4.2` fix + Sprint 1), resolve ADR 0005 accountant sign-off (decision D6) before Sprint 4 billing, and perform real-browser click-through testing.
+
+### 2026-12-09 22:01
+
+**User Request**
+> Explain what an ADR is (`ADR kya hai ?`), while `docs/ADR/0003-session-store.md` is open.
+
+**Exploration**
+- Referenced already-read `docs/README.md`, `docs/DEVELOPMENT.md`, and `docs/ADR/0001`–`0010` (specifically `docs/ADR/0003-session-store.md`).
+
+**Work Done**
+- Explained the general concept of Architecture Decision Records (ADRs), their standard sections (`Context`, `Options`, `Decision`, `Consequences`), and how `restaurant-saas/docs/ADR/` uses them (`0001`–`0010`), using `ADR 0003` (session store & tenant binding) as a concrete example.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 22:01` interaction entry.
+
+**Verification**
+- Pure conceptual/documentation Q&A; no code changed and no tests run.
+
+**Response**
+- Provided a clear Hinglish explanation of ADRs, their structure, project rules around ADRs (`DEVELOPMENT.md`), and a walkthrough of `ADR 0003` plus the full list `0001`–`0010`.
+
+**Git**
+- Branch: main
+- Commit: pending
+- Push: pending
+- Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1 WIP)
+
+**Notes**
+- Uncommitted Sprint 1 working-tree files remain intentionally unstaged.
