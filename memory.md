@@ -495,9 +495,41 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
-- Commit: pending
-- Push: pending
-- Status: committing and pushing `memory.md` only; Sprint 0 follow-up + Sprint 1 + Sprint 2 WIP remain uncommitted
+- Commit: 8a01d56404d798e8773e5cf7282d8a599e2b60e6 (`docs: update project memory with Sprint 2 WIP commit block`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; Sprint 0 follow-up + Sprint 1 + Sprint 2 WIP remain uncommitted.
 
 **Notes**
 - Wait for the concurrent Sprint 2 work to finish and pass all backend/frontend CI checks before committing, or stash/revert Sprint 2 WIP cleanly first if Sprint 1 must be committed separately.
+
+### 2026-12-09 23:05
+
+**User Request**
+> Explain Sprint 2 (`sprint 2 samj jayo meko`).
+
+**Exploration**
+- Read `Restaurant_OS_Phase1_Core_POS_Build_Plan.md` lines `379`–`470` (`## 7. Module: Restaurant setup` and `## 8. Module: Menu`) and `978`–`1001` (`## 16. Default settings`), alongside Sprint 2 tasks `2.1`–`2.8` (`207`–`220`).
+- Cross-referenced `SPRINT_1.md` §9 and `ADR 0007` for items deferred into Sprint 2 (staff screen, `RestaurantProfile` branding, SeaweedFS bucket setup).
+
+**Work Done**
+- Prepared a comprehensive Hinglish breakdown of Sprint 2: tasks `2.1`–`2.8`, Restaurant Setup models & GST/invoice rules (`S1`–`S10`), Menu pricing/86/CSV rules (`M1`–`M13`), default outlet settings, frontend screens, and the Sprint 2 gate.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 23:05` interaction entry.
+
+**Verification**
+- Read-only documentation walkthrough from `Restaurant_OS_Phase1_Core_POS_Build_Plan.md`; no code modified or tests run.
+
+**Response**
+- Explained Sprint 2's full scope, data models, business rules, edge cases, UI screens, and gate criteria in Hinglish.
+
+**Git**
+- Branch: main
+- Commit: pending
+- Push: pending
+- Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 0/1/2 WIP)
+
+**Notes**
+- Uncommitted Sprint 0 follow-up + Sprint 1 + Sprint 2 WIP remain intentionally unstaged.
