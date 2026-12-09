@@ -360,9 +360,41 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
+- Commit: 8e5d3ce727af42fd4d23cd98330e94a6bc4832aa (`docs: update project memory after dev credentials lookup`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; uncommitted Sprint 1 WIP remains unstaged.
+
+**Notes**
+- Dev-only test credentials; no production secrets involved. Uncommitted Sprint 1 WIP remains unstaged.
+
+### 2026-12-09 22:32
+
+**User Request**
+> Clarify whether Sprint 1 only built login and these individual pages (`sprint one me bas abhi login or sab ye indiviual pages hi bane hai kya ?`).
+
+**Exploration**
+- Listed all page files under `apps/frontend/app/` (`(auth)/login`, `(auth)/forgot-password`, `(auth)/reset-password`, `(tenant)/page.tsx`).
+- Read `apps/frontend/lib/nav.ts` to confirm `Overview` is `available: true` while `Orders`, `POS & Billing`, `Kitchen`, `Inventory`, `Menu`, `Reports`, and `Settings` are `available: false` placeholders ("Soon").
+
+**Work Done**
+- Clarified the exact split between Sprint 1 frontend (4 live routes + session/permission shell) and backend (provisioning, multi-tenant auth/sessions, RBAC, outlet scoping, manager PIN approvals, append-only audit logs, superadmin/members APIs), plus what comes in Sprint 2+.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 22:32` interaction entry.
+
+**Verification**
+- Checked `apps/frontend/app/` directory listing and `apps/frontend/lib/nav.ts` directly; no code modified or tests run.
+
+**Response**
+- Confirmed that on the frontend only 4 pages exist right now (`/login`, `/forgot-password`, `/reset-password`, `/`), while most of Sprint 1's work is the backend security/tenancy/auth foundation, and listed what arrives in Sprint 2+.
+
+**Git**
+- Branch: main
 - Commit: pending
 - Push: pending
 - Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1 WIP)
 
 **Notes**
-- Dev-only test credentials; no production secrets involved. Uncommitted Sprint 1 WIP remains unstaged.
+- Uncommitted Sprint 1 WIP remains intentionally unstaged.
