@@ -527,6 +527,38 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
+- Commit: e3f3d86718ac50628776b049b4c7b0ca2b4d5f88 (`docs: update project memory after Sprint 2 explanation`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; Sprint 0 follow-up + Sprint 1 + Sprint 2 WIP remain uncommitted.
+
+**Notes**
+- Uncommitted Sprint 0 follow-up + Sprint 1 + Sprint 2 WIP remain intentionally unstaged.
+
+### 2026-12-09 23:09
+
+**User Request**
+> Explain how a platform owner creates/onboards a new restaurant (`muje ye batao ki agar me website owener hu or koi resturant ko dena hai muje mera palform to uska resturenat kese create karu ga ??`).
+
+**Exploration**
+- Read `apps/backend/apps/shared/tenancy/urls.py`, `apps/backend/apps/shared/tenancy/views.py`, `apps/backend/apps/shared/tenancy/management/commands/provision_tenant.py`, and `apps/backend/config/urls_public.py`.
+- Confirmed that Superadmin UI is still `LATER` (build plan §1.4), while both `manage.py provision_tenant` and the `admin.<BASE_DOMAIN>` Superadmin API (`/api/v1/superadmin/tenants/`, `retry`, `suspend`, `activate`) are implemented.
+
+**Work Done**
+- Documented the exact CLI and Superadmin API onboarding steps for a platform owner, including background provisioning steps (`SCHEMA`, `SEED`, `OWNER`, `ACTIVATE`), owner password-set email flow, and lifecycle controls.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 23:09` interaction entry.
+
+**Verification**
+- Read tenancy views, URLs, public URLs, and `provision_tenant` command directly; no code modified or tests run.
+
+**Response**
+- Explained both available ways for the platform owner to create a restaurant (`provision_tenant` CLI and `admin.localhost` Superadmin API) and what happens automatically for the restaurant owner.
+
+**Git**
+- Branch: main
 - Commit: pending
 - Push: pending
 - Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 0/1/2 WIP)
