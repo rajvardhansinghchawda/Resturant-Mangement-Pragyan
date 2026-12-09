@@ -457,9 +457,47 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
-- Commit: pending
-- Push: pending
-- Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 0 follow-up + Sprint 1 WIP)
+- Commit: b47f9955b1e9e3380fb04da6fa0286190f1e591f (`docs: update project memory with Sprint 0 commit overlap check`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; uncommitted Sprint 0 follow-up + Sprint 1 WIP remains unstaged.
 
 **Notes**
 - Do not push `.github/workflows/ci.yml` without either isolating out the Sprint 1 `provision_tenant` step or committing Sprint 1 together.
+
+### 2026-12-09 22:58
+
+**User Request**
+> Commit and push Sprint 1 changes (`spirnt 1 ke bhi kar do push`).
+
+**Exploration**
+- Audited `git -C "restaurant-saas" status -uall --short`, file modification timestamps, and `git diff apps/backend/config/settings/base.py`.
+- Discovered active, in-progress Sprint 2 edits written between `22:48` and `22:57` on `2026-12-09` inside `apps/backend/`:
+  - New/modified Sprint 2 apps & helpers: `apps/tenant/restaurant/`, `apps/tenant/menu/` (including `pos.py`, `csv_import.py`), `apps/tenant/outlets/` (`0002_outlet_details_areas_tables_stations.py`, `models.py`, `guards.py`, `services.py`), `apps/tenant/audit/actions.py`, `common/business_date.py`, `common/changes.py`, `common/india.py`, `common/numbering.py`, `common/validation.py`, `common/versioning.py`.
+  - `apps/backend/config/settings/base.py` already adds `"apps.tenant.restaurant"` and `"apps.tenant.menu"` to `TENANT_APPS`.
+- Ran validation checks before committing:
+  - Frontend (`apps/frontend`): `pnpm lint` passed, `pnpm typecheck` passed, `pnpm test` passed (`9` files, `65` tests).
+  - Backend (in Docker): `ruff format --check .` failed (`3 files would be reformatted` in Sprint 2 WIP) and `mypy .` reported errors in `apps/tenant/outlets/services.py` (cancelled task after observing failures).
+
+**Work Done**
+- Blocked committing/pushing Sprint 1 right now per rule §13 ("Do not commit broken work") because Sprint 1 shared files (`base.py`, `outlets/`, `audit/actions.py`) already contain live, failing Sprint 2 WIP edits.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 22:58` interaction entry.
+
+**Verification**
+- Frontend: `pnpm lint`, `pnpm typecheck`, `pnpm test` (`65 passed`) — passed.
+- Backend: `ruff format --check .` failed (`3 files would be reformatted`), `mypy .` reported errors in `apps/tenant/outlets/services.py`; remaining backend checks cancelled once Sprint 2 WIP failure was confirmed.
+
+**Response**
+- Reported that Sprint 1 commit/push was stopped safely because active Sprint 2 WIP (`restaurant`, `menu`, `outlets` migration `0002`) is currently mixed into `base.py`/`outlets/`/`audit/` and failing `ruff format` + `mypy`, and asked how the user wants to proceed once Sprint 2 WIP is finished/stabilized.
+
+**Git**
+- Branch: main
+- Commit: pending
+- Push: pending
+- Status: committing and pushing `memory.md` only; Sprint 0 follow-up + Sprint 1 + Sprint 2 WIP remain uncommitted
+
+**Notes**
+- Wait for the concurrent Sprint 2 work to finish and pass all backend/frontend CI checks before committing, or stash/revert Sprint 2 WIP cleanly first if Sprint 1 must be committed separately.
