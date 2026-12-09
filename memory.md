@@ -10,8 +10,8 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 - **Frontend**: Next.js 16 (App Router, strict TypeScript, Tailwind CSS 4), Vitest, `openapi-typescript` generated API types (`apps/frontend/lib/api/schema.d.ts`).
 - **Reverse Proxy & Infra**: Caddy (`infra/proxy/Caddyfile`), Docker Compose (`docker-compose.yml`), GitHub Actions CI (`.github/workflows/ci.yml`).
 - **Docs & Planning**:
-  - Architecture Decision Records in `docs/ADR/` (`0001`–`0010`).
-  - Sprint reports in `docs/sprints/` (`SPRINT_0.md`, `SPRINT_1.md`).
+  - Architecture Decision Records in `docs/ADR/` (`0001`–`0013`).
+  - Sprint reports in `docs/sprints/` (`SPRINT_0.md`, `SPRINT_1.md`, `SPRINT_2.md`).
   - Access-control guide `docs/AUTH_AND_PERMISSIONS.md`.
   - Build/test tracking in `docs/BUILD_STATUS.md`.
   - Product/planning docs at the repo root (`Competitor Analysis — Restaurant OS.md`, `PRD — Multi-Tenant Restaurant Management SaaS (1).md`, `Restaurant_OS_Phase1_Core_POS_Build_Plan.md`).
@@ -22,13 +22,18 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 - Monetary values use `Decimal` on the backend and integer paise (`BigInt`) on the frontend (serialized as strings over the API).
 - Uniform error payload shape (`common/errors.py`) and paginated list endpoints.
 - Tenant resolution strictly from hostname; cross-tenant IDs return 404.
-- Detailed ADRs are maintained in `docs/ADR/0001` through `0010`.
+- Detailed ADRs are maintained in `docs/ADR/0001` through `0013`.
 - Sprint 1:
   - Roles, permission codes (`apps/tenant/access/catalog.py`), outlet access and manager PINs live in each tenant schema (ADR 0008). `TenantMembership` (user, tenant, role, status) lives in the public schema.
   - Manager approval is one step, inside the action's own request, via `authorize()` (ADR 0009).
   - The frontend reads the session in the browser through `SessionProvider` (ADR 0010).
   - Every tenant endpoint uses `IsTenantMember` + `HasPermission` and must be listed in `tests/test_role_matrix.py`.
   - The audit log is append-only (Django guard plus a Postgres trigger).
+- Sprint 2:
+  - Menu price: the variant price wins; outlet overrides only for items without variants; stations are chosen per outlet on `OutletMenuItem` (ADR 0011).
+  - Invoice numbers: `InvoiceSeries` row locked in the issuing transaction; FY from issue time; prefix locked after the first number; offline number blocks designed, not built (ADR 0012).
+  - Tenant-wide defaults come from a data migration; per-outlet ones from `ensure_outlet_setup()`; the seed uses placeholders and the go-live checklist stays red until they are replaced (ADR 0013).
+  - Editable objects carry `version`; stale saves get `409 concurrent_update`.
 
 ## Current State
 
@@ -37,7 +42,11 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
   - Backend: 276 tests, 95% coverage; ruff, strict mypy, migrations and OpenAPI checks clean.
   - Frontend: 65 tests; lint, typecheck and the production build pass.
   - Two-tenant smoke test passes.
-- Sprint 1 is **uncommitted** in the working tree.
+- Sprint 2 (restaurant set-up and menu) is implemented and its gate passed locally on 2026-12-09:
+  - Backend: 676 tests, 94% coverage, 66 API operations.
+  - Frontend: 77 tests; lint, typecheck and the production build pass.
+  - The smoke test has 13 checks; `seed_desi_rasoi` is re-runnable.
+- Sprints 1 and 2 are **uncommitted** in the working tree.
 - Repository inside `restaurant-saas/` is pushed to GitHub remote `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git` on branch `main` (commits `935ee72`, `e1a5126`).
 - Local Docker Compose stack (`restaurant-os`) runs all ten services healthy.
 - Dev database has tenants `desirasoi` and `testcafe`:
@@ -49,13 +58,16 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 - GitHub Actions CI has not run on GitHub since the `setup-uv` tag fix; Sprint 1 has not run on CI at all.
 - On the local Windows development machine, a Windows Application Control policy blocks native Python extension DLLs and Next.js's SWC binary. Backend commands and `next build`/`next dev` therefore run inside Docker (noted in `docs/BUILD_STATUS.md`).
 - Host `python` is blocked too and hangs when piped stdin; use the backend container (`docker compose exec -T backend python …`).
+- **Open decision:** GST Rule 46 allows 16 characters in an invoice number; the PRD format `DRV/2026-27/000123` has 18. Must be settled before Sprint 4 issues numbers (ADR 0012).
+- On 2026-12-09 `pnpm build` ran natively on this machine; the Application Control block on Next's compiler did not apply.
 - Sprint 1 screens have not been clicked through in a real browser (verified by component tests, the build, HTTP checks and curl API flows).
 
 ## Pending Work
 
-- Commit and push Sprint 1 (when the user asks); confirm all three CI jobs pass; record the run in `docs/BUILD_STATUS.md`.
-- Sprint 2: restaurant profile, outlets in full, areas/tables, kitchen stations, tax configuration, invoice series, outlet settings, menu.
-- Screens still missing: staff management and setting a PIN (APIs exist); the superadmin UI is LATER.
+- Commit and push Sprints 1 and 2 (when the user asks); confirm all three CI jobs pass; record the run in `docs/BUILD_STATUS.md`.
+- Sprint 3: orders and KOT. It also registers the real S5/S6 guards (open orders, occupied tables).
+- Get Desi Rasoi's real legal details (GSTIN, legal name, FSSAI, phone, registration type) and the accountant's check of the tax templates.
+- Screens still missing: staff management and setting a PIN (APIs exist); image uploads (URLs only); the superadmin UI is LATER.
 
 ## Interaction History
 
@@ -559,9 +571,88 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
-- Commit: pending
-- Push: pending
-- Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 0/1/2 WIP)
+- Commit: 5c7fa3d9fd689d75ad16e0155b1bb8393f20405e (`docs: update project memory after tenant onboarding Q&A`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; Sprint 0 follow-up + Sprint 1 + Sprint 2 WIP remain uncommitted.
 
 **Notes**
 - Uncommitted Sprint 0 follow-up + Sprint 1 + Sprint 2 WIP remain intentionally unstaged.
+
+### 2026-12-09 23:39 (Sprint 2)
+
+**User Request**
+> Start Sprint 2 (`start sprint 2`), documented so anyone reading can understand it, as in Sprint 1.
+
+**Work Done**
+- Built build plan Sprint 2 tasks 2.1–2.8, with the plan's defaults: the 9 PRD demo items, placeholder legal details that block go-live, and tax templates labelled "verify with your accountant".
+- New apps:
+  - `apps/tenant/restaurant/`: profile, tax configuration, categories and rates, invoice series, outlet settings, go-live checklist, `seed_desi_rasoi`.
+  - `apps/tenant/menu/`: categories, items, variants, modifiers, `OutletMenuItem` (86, price override, station), cached POS menu with ETag, CSV import.
+- `apps/tenant/outlets/` gained areas, tables, kitchen stations and a guard registry.
+- New `common/` helpers: `versioning`, `changes`, `india`, `business_date`, `numbering`.
+- Frontend:
+  - Settings screens: go-live, profile, outlets, floor, tax, invoices.
+  - Menu screens: items, availability, categories, modifiers, import.
+  - `lib/data/` hooks; new UI pieces; the nav entries enabled.
+- Found and fixed while documenting: clearing outlet price overrides when variants were added wrote no audit event (now `menu.price_changed`); the go-live "Fix" link for PINs pointed nowhere (removed); a missing branding test (added).
+- Found and recorded, not changed: the PRD invoice-number format exceeds GST's 16-character limit (ADR 0012, open decision).
+- CI seeds Desi Rasoi twice; `scripts/smoke.sh` has 3 new checks.
+
+**Files Changed**
+- Backend:
+  - `apps/tenant/{restaurant,menu}/**` (new);
+  - `apps/tenant/outlets/**`;
+  - `common/{versioning,changes,india,business_date,numbering,validation}.py`;
+  - audit actions; settings and URLs; tenant context branding;
+  - tests: `test_restaurant_setup.py`, `test_menu.py`, `test_setup_rules.py`, `test_role_matrix.py`, `conftest.py`;
+  - `openapi.yaml`.
+- Frontend:
+  - `app/(tenant)/{settings,menu}/**`;
+  - `components/{settings,menu,ui}/**`;
+  - `lib/{data,settings,menu}/**`, `lib/india.ts`, `lib/nav.ts`, `lib/api/{client.ts,schema.d.ts}`;
+  - 4 new test files.
+- Docs:
+  - `docs/sprints/SPRINT_2.md`;
+  - `docs/ADR/0011`–`0013`;
+  - `docs/BUILD_STATUS.md`, `ARCHITECTURE.md`, `API_CONTRACT.md`, `DEVELOPMENT.md`, `AUTH_AND_PERMISSIONS.md`, `docs/README.md`, root `README.md`.
+- Infra: `.github/workflows/ci.yml`, `scripts/smoke.sh`.
+
+**Verification**
+- Backend: ruff, ruff format and mypy are clean (125 files). Django check and `makemigrations --check` are clean. `openapi.yaml` is unchanged (66 operations). pytest: 676 passed, 94% coverage.
+- Frontend: lint, typecheck and `gen:api` are clean; 77 tests pass; `pnpm build` prerenders all 18 routes as static. The rebuilt container serves every new page (200).
+- Live stack: the seed is re-runnable and all 13 smoke checks pass. A price edit is audited with before/after; a stale save got 409. The demo price was restored afterwards.
+
+**Git**
+- Not committed (the user has not asked). Sprints 1 and 2 remain uncommitted in the working tree.
+
+### 2026-12-09 23:41
+
+**User Request**
+> Provide owner login credentials for `http://desirasoi.localhost/login` (`http://desirasoi.localhost/login owener ke id password denz`).
+
+**Exploration**
+- Read updated `memory.md` (`Current State` lines 52–54 and `2026-12-09 23:39` Sprint 2 completion entry).
+- Confirmed `desirasoi` owner account remains `owner@desirasoi.test` with documented dev password `dev-owner-pass-123`.
+
+**Work Done**
+- Provided the `desirasoi` owner login URL, email, and documented dev password.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 23:41` interaction entry.
+
+**Verification**
+- Checked `memory.md` (`Current State`); no code modified or tests run.
+
+**Response**
+- Gave `owner@desirasoi.test` / `dev-owner-pass-123` for `http://desirasoi.localhost/login` (plus a quick note that Settings and Menu screens from Sprint 2 are now also live).
+
+**Git**
+- Branch: main
+- Commit: pending
+- Push: pending
+- Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1 & 2 WIP)
+
+**Notes**
+- Dev-only test credentials; Sprint 1 and Sprint 2 changes remain uncommitted in the working tree.
