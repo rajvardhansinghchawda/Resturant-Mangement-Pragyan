@@ -650,9 +650,49 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
-- Commit: pending
-- Push: pending
-- Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1 & 2 WIP)
+- Commit: 40c25a2e6f47cf42893588b12758268c4ce76450 (`docs: update project memory after Desi Rasoi owner credentials lookup`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; Sprint 1 and Sprint 2 changes remain uncommitted.
 
 **Notes**
 - Dev-only test credentials; Sprint 1 and Sprint 2 changes remain uncommitted in the working tree.
+
+### 2026-12-09 23:47
+
+**User Request**
+> Diagnose and fix why after logging out, `/login` requires a hard refresh before the Sign in button becomes active (`logout ke bad login me refresh karna pad raha hai kyu fix karo use bina refresh ke sigin in button active nhi hora hai`).
+
+**Exploration**
+- Inspected `apps/frontend/components/auth/LoginForm.tsx`, `SessionProvider.tsx`, `UserMenu.tsx`, `Button.tsx`, `next.config.ts`, backend logs (`login` 200 -> `logout` 204 -> `tenant/context` 200), and bundled Next.js 16 docs (`cacheComponents.md`, `preserving-ui-state.md`).
+- Root cause: `next.config.ts` enables `cacheComponents: true`, so Next.js 16 hides visited routes inside React `<Activity>` instead of unmounting them on `router.replace()`. `LoginForm.onSubmit` only cleared `busy` in `catch` (never on success/hide), so returning to `/login` after logout restored `LoginForm` with `busy === true`, keeping `<Button busy={busy}>` disabled until a full page refresh.
+- Found the same `<Activity>` hazard in `SessionProvider` (stale `state = "ready"` / `leaving.current = true` across logout/401 -> re-login) and `UserMenu` (`open` staying `true` after clicking Log out).
+
+**Work Done**
+- `apps/frontend/components/auth/LoginForm.tsx`: added empty-deps `useLayoutEffect` cleanup (`setBusy(false)`, `setPassword("")`, `setError(null)`), cleared password on success, and moved `setBusy(false)` into `finally`.
+- `apps/frontend/components/session/SessionProvider.tsx`: added empty-deps `useLayoutEffect` cleanup to reset `leaving.current = false` and `state` to `"loading"` when hidden by `<Activity>`, plus resetting `state` in `logout` before `router.replace("/login")`.
+- `apps/frontend/components/layout/UserMenu.tsx`: added `useLayoutEffect` cleanup to close the dropdown on hide and closed it on Log out click.
+- Added React `<Activity mode="visible" -> "hidden" -> "visible">` regression tests in `LoginForm.test.tsx` and `SessionProvider.test.tsx`.
+
+**Files Changed**
+- `apps/frontend/components/auth/LoginForm.tsx`
+- `apps/frontend/components/auth/LoginForm.test.tsx`
+- `apps/frontend/components/session/SessionProvider.tsx`
+- `apps/frontend/components/session/SessionProvider.test.tsx`
+- `apps/frontend/components/layout/UserMenu.tsx`
+- `memory.md`
+
+**Verification**
+- Frontend native checks (`apps/frontend`): `pnpm lint` passed (`0` warnings), `pnpm typecheck` passed (`next typegen && tsc --noEmit`), `pnpm test` passed (`13` test files, `79` tests passed), `pnpm build` passed (`next build`, 18 static routes).
+- Docker container rebuild (`docker compose up -d --build --wait frontend` and `docker compose build frontend`) failed because Docker Desktop Linux engine (`pipe/dockerDesktopLinuxEngine`) returned `500 Internal Server Error`; container still needs rebuild once Docker Desktop is restarted.
+
+**Response**
+- Explained the Next.js 16 `cacheComponents` + React `<Activity>` root cause, listed the fixes and passing frontend checks/build, and flagged that Docker Desktop returned 500 so the `frontend` container must be rebuilt after restarting Docker Desktop.
+
+**Git**
+- Branch: main
+- Commit: pending
+- Push: pending
+- Status: committing and pushing `memory.md` only (frontend fix depends on uncommitted Sprint 1/2 files)
+
+**Notes**
+- Rebuild the `frontend` container once Docker Desktop is back up (`docker compose up -d --build --wait frontend`) so the live browser serves the updated build.
