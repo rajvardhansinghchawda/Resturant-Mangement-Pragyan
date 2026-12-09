@@ -690,9 +690,51 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
-- Commit: pending
-- Push: pending
-- Status: committing and pushing `memory.md` only (frontend fix depends on uncommitted Sprint 1/2 files)
+- Commit: 2896926396bb59b811b774ef55603e90ad17f34e (`docs: update project memory after Activity logout/login fix`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; frontend fix + Sprint 1/2 changes remain uncommitted.
 
 **Notes**
 - Rebuild the `frontend` container once Docker Desktop is back up (`docker compose up -d --build --wait frontend`) so the live browser serves the updated build.
+
+### 2026-12-10 00:47
+
+**User Request**
+> Stop and restart all Docker services, and optimize Docker memory usage (`ye kam karo docker ki services band ke ke fir se start karo sari or ye eti memory ko lera hai toda optimise karo yaar`).
+
+**Exploration**
+- Inspected `docker-compose.yml`, `apps/backend/Dockerfile`, `docker stats --no-stream`, and checked `%USERPROFILE%\.wslconfig` (not present, allowing WSL2/Docker Desktop VM up to `7.457 GiB`).
+- Measured baseline container memory: `worker` `166.7 MiB` (`--concurrency=2`), `db` `42.76 MiB`, `beat` `91.7 MiB`, `storage` `140.7 MiB`, `frontend` `42.69 MiB`, `proxy` `11.03 MiB`, `redis` `10.3 MiB`, `mailpit` `7.035 MiB`, `backend` `237.4 MiB`.
+- Observed active concurrent Sprint 3 WIP in `apps/frontend/lib/orders/` (`api.ts` failing `next build` TypeScript check because `schema.d.ts` has not been regenerated yet) and `mypy .` running inside `backend-1`.
+
+**Work Done**
+- Optimized `docker-compose.yml`:
+  - `backend`: `--workers 1 --reload`, `mem_limit: 768m` (keeps headroom for in-container `pytest`/`mypy`).
+  - `worker`: `--concurrency=1 --without-mingle --without-gossip`, `mem_limit: 384m` (`166.7 MiB` -> `99.2 MiB`).
+  - `db`: `postgres -c shared_buffers=64MB -c work_mem=4MB -c max_connections=50`, `mem_limit: 256m` (`42.76 MiB` -> `21.64 MiB`).
+  - `beat`: `mem_limit: 192m`; `frontend` & `storage`: `mem_limit: 256m`; `proxy`, `redis`, `mailpit`: `mem_limit: 64m`.
+- Stopped all services (`docker compose down`, volumes preserved) and restarted the full stack (`docker compose up -d --wait`).
+
+**Files Changed**
+- `docker-compose.yml`
+  - Added single-worker dev settings for `backend`/`worker`, Postgres memory flags, and `mem_limit` caps across all 9 services.
+- `memory.md`
+  - Added the `2026-12-10 00:47` interaction entry.
+
+**Verification**
+- `docker compose ps -a`: all 9 services healthy, `migrate` exited `0`.
+- `curl.exe http://localhost/api/v1/health/ready`: `200 {"status": "ok", "checks": {"database": "ok", "redis": "ok"}}`.
+- `docker stats --no-stream` after restart: `worker` `99.2 MiB`, `db` `21.64 MiB`, `beat` `82.22 MiB`, `frontend` `39.03 MiB`, `redis` `6.75 MiB`, `proxy` `10.54 MiB`, `mailpit` `6.79 MiB`, `storage` `147 MiB` (`backend` `356.8 MiB` temporarily due to concurrent `mypy .` running inside it).
+- `docker compose build` rebuilt `backend:dev`, while `frontend:dev` build failed on concurrent Sprint 3 WIP (`lib/orders/api.ts` missing `Order` types in `schema.d.ts`), so `frontend` started with existing image `59b0be14d341`.
+
+**Response**
+- Confirmed all Docker services were stopped and restarted healthy, showed the before/after container memory reductions, explained that WSL2 (`vmmemWSL` without `.wslconfig`) causes the multi-GB Windows RAM usage (`7.457 GiB` limit), and provided an optional `%USERPROFILE%\.wslconfig` snippet.
+
+**Git**
+- Branch: main
+- Commit: pending
+- Push: pending
+- Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1/2/3 WIP and `docker-compose.yml`)
+
+**Notes**
+- Once Sprint 3 updates `openapi.yaml` and `schema.d.ts`, run `docker compose up -d --build --wait frontend` so the container picks up both Sprint 3 and the `<Activity>` login/logout fix.
