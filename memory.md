@@ -328,9 +328,41 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
+- Commit: 639eafc122918a8038cb754dab539c0945d18fd3 (`docs: update project memory after Sprint 1 manual test guide`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; uncommitted Sprint 1 WIP remains unstaged.
+
+**Notes**
+- Uncommitted Sprint 1 working-tree files remain intentionally unstaged.
+
+### 2026-12-09 22:26
+
+**User Request**
+> Provide login credentials (`login credenatil dena`).
+
+**Exploration**
+- Queried live dev database via `docker compose exec -T backend python manage.py shell` for `User` and `TenantMembership` rows: confirmed 3 active users (`owner@desirasoi.test` OWNER on `desirasoi`, `cashier@desirasoi.test` CASHIER on `desirasoi`, `owner@testcafe.test` OWNER on `testcafe`) and 0 platform superadmins.
+- Referenced `memory.md` `Current State` and `docs/DEVELOPMENT.md` for the dev URLs and documented dev passwords.
+
+**Work Done**
+- Verified active accounts in the local database and prepared the exact login URLs, emails, roles, and documented dev passwords, plus the command to create a platform superadmin if needed.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 22:26` interaction entry.
+
+**Verification**
+- Read-only Django shell query confirmed all 3 memberships are `ACTIVE` and `is_active=True`.
+
+**Response**
+- Provided the 3 active dev tenant login credentials (`desirasoi` Owner, `desirasoi` Cashier, `testcafe` Owner) and noted that no platform superadmin exists yet.
+
+**Git**
+- Branch: main
 - Commit: pending
 - Push: pending
 - Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1 WIP)
 
 **Notes**
-- Uncommitted Sprint 1 working-tree files remain intentionally unstaged.
+- Dev-only test credentials; no production secrets involved. Uncommitted Sprint 1 WIP remains unstaged.
