@@ -233,6 +233,37 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
+- Commit: f8bfe7ced120685ed39c44f7f98c2cb4281b2e95 (`docs: update project memory after ADR Q&A`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; uncommitted Sprint 1 WIP remains unstaged.
+
+**Notes**
+- Uncommitted Sprint 1 working-tree files remain intentionally unstaged.
+
+### 2026-12-09 22:06
+
+**User Request**
+> Explain all ADRs with clear examples (`muje sari example kar do achhe se`).
+
+**Exploration**
+- Reviewed all 10 ADRs (`docs/ADR/0001-stack-versions.md` through `docs/ADR/0010-frontend-session-in-browser.md`) previously read in this session.
+
+**Work Done**
+- Prepared a complete, example-driven Hinglish walkthrough of every ADR (`0001`–`0010`), highlighting the problem, chosen decision, rejected alternatives, and concrete real-world scenarios (such as ₹99.00 GST extraction, 00:40 AM business date cutoff, health check before tenant lookup, and 1-step manager PIN approval).
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 22:06` interaction entry.
+
+**Verification**
+- Documentation explanation only; no application code modified and no tests executed.
+
+**Response**
+- Explained all 10 ADRs (`0001`–`0010`) with concrete examples in Hinglish.
+
+**Git**
+- Branch: main
 - Commit: pending
 - Push: pending
 - Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1 WIP)
