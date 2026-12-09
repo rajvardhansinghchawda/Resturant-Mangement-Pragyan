@@ -425,9 +425,41 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
-- Commit: pending
-- Push: pending
-- Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1 WIP)
+- Commit: b2a07cb04f486ad5eb4780521ce42182eea64bd6 (`docs: update project memory after sprints location map`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; uncommitted Sprint 1 WIP remains unstaged.
 
 **Notes**
-- Uncommitted Sprint 1 WIP remains intentionally unstaged.
+- Uncommitted Sprint 1 working-tree files remain intentionally unstaged.
+
+### 2026-12-09 22:55
+
+**User Request**
+> Commit and push the remaining Sprint 0 changes (`tab tak tume sprint 0 ke changes jo the vo commit and push kar do`).
+
+**Exploration**
+- Inspected `git -C "restaurant-saas" show --name-only 935ee72` and `git -C "restaurant-saas" diff` for `.github/workflows/ci.yml`, `apps/backend/pyproject.toml`, and `docs/BUILD_STATUS.md`.
+- Confirmed that Sprint 0's main codebase was already committed and pushed in `935ee72`, while the post-`935ee72` Sprint 0 follow-up edits (`setup-uv@v10.4.2` + `mypy` in `.github/workflows/ci.yml`, `mypy` in `pyproject.toml`/`uv.lock`, `docs/BUILD_STATUS.md`, etc.) are now interleaved in the same working-tree files with Sprint 1 changes (`provision_tenant` CI step, `argon2-cffi`, Sprint 1 status/docs). Only `docs/sprints/SPRINT_0.md` is purely Sprint 0.
+
+**Work Done**
+- Held off from committing/pushing mixed Sprint 0/Sprint 1 code/CI files to avoid breaking GitHub CI or partially splitting working-tree hunks without confirmation; explained the exact file overlap and offered clean options (commit Sprint 0+1 together after manual testing, or explicitly isolate Sprint 0 hunks).
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 22:55` interaction entry.
+
+**Verification**
+- Inspected `git diff` and `git show 935ee72` directly; no code files modified or staged.
+
+**Response**
+- Explained that Sprint 0 core is already on GitHub (`935ee72`), showed which remaining Sprint 0 files are mixed with Sprint 1 changes (`ci.yml`, `pyproject.toml`, `BUILD_STATUS.md`, etc.), and asked whether to push everything together after Sprint 1 manual testing or isolate Sprint 0 hunks.
+
+**Git**
+- Branch: main
+- Commit: pending
+- Push: pending
+- Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 0 follow-up + Sprint 1 WIP)
+
+**Notes**
+- Do not push `.github/workflows/ci.yml` without either isolating out the Sprint 1 `provision_tenant` step or committing Sprint 1 together.
