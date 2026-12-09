@@ -392,6 +392,39 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
+- Commit: adfacc2e2cae8e2444bef8858b66a0ff58642b33 (`docs: update project memory after Sprint 1 UI scope Q&A`)
+- Push: successful (`main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: `memory.md` committed/pushed; `memory.md` updated locally with final commit metadata; uncommitted Sprint 1 WIP remains unstaged.
+
+**Notes**
+- Uncommitted Sprint 1 WIP remains intentionally unstaged.
+
+### 2026-12-09 22:44
+
+**User Request**
+> Ask where all the sprints are written across the repository (`spints sare konsi file kaha likhe gai`).
+
+**Exploration**
+- Searched markdown files in `restaurant-saas/` for `Sprint`, `Milestone`, and `Phase` headings.
+- Read lines 173–285 of `Restaurant_OS_Phase1_Core_POS_Build_Plan.md` (`## 4. Sprint plan`, Sprints 0–6).
+- Confirmed exact locations across `Restaurant_OS_Phase1_Core_POS_Build_Plan.md`, `PRD — Multi-Tenant Restaurant Management SaaS (1).md`, `docs/sprints/`, `docs/BUILD_STATUS.md`, and `memory.md`.
+
+**Work Done**
+- Mapped every file and line range where planned sprints (`0`–`6`), PRD milestones (`0`–`7`), completed sprint reports (`SPRINT_0.md`, `SPRINT_1.md`), and gate logs (`BUILD_STATUS.md`) live.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-09 22:44` interaction entry.
+
+**Verification**
+- Verified exact line numbers directly via `Select-String` and `read_file`; no code modified or tests run.
+
+**Response**
+- Listed every file and line range where all sprints (0–6) and milestones are documented, with a quick summary of what each sprint covers.
+
+**Git**
+- Branch: main
 - Commit: pending
 - Push: pending
 - Status: committing and pushing `memory.md` only (preserving uncommitted Sprint 1 WIP)
