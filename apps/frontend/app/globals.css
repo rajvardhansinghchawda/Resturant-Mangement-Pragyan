@@ -4,22 +4,29 @@
  * Design tokens from the Desi Rasoi demo (PRD §5.5, §17.3).
  * Tenant branding overrides --tenant-accent at runtime (from /tenant/context, Sprint 1);
  * it falls back to the default green.
+ *
+ * Text colours meet WCAG AA (4.5:1) on white, paper and their own tinted backgrounds:
+ * muted 5.0:1 on paper, orange 4.7:1 on orange-bg, red 5.3:1 on red-bg, blue 5.7:1.
+ * --color-field is the border of inputs and selects (3:1 on white, WCAG 1.4.11) so an
+ * empty field can be seen; --color-line stays for card and row dividers.
  */
 @theme {
   --color-ink: #172b2b;
-  --color-muted: #718181;
+  --color-muted: #5c6d6c;
   --color-line: #e5ece8;
+  --color-field: #859792;
   --color-paper: #f5f7f4;
   --color-green: #155e4b;
   --color-green2: #1f8066;
   --color-mint: #e8f4ee;
   --color-lime: #d8efb4;
   --color-sidebar: #123d32;
-  --color-orange: #df8a35;
+  --color-orange: #a65a14;
   --color-orange-bg: #fff3e4;
-  --color-red: #c84d46;
+  --color-red: #b03e37;
   --color-red-bg: #fff0ee;
-  --color-blue: #4e7fa7;
+  --color-blue: #3b6a90;
+  --color-blue-bg: #edf3f9;
   --color-accent: var(--tenant-accent, #155e4b);
 
   --radius-card: 16px;
@@ -30,18 +37,151 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  /*
+   * tablet: past phone width; forms go two-column. nav: the sidebar stays on screen (iPad
+   * landscape, laptops); below it the sidebar is a drawer, so phones and iPads held upright
+   * get the full width. desktop: the wide sidebar and three-column layouts.
+   */
   --breakpoint-tablet: 760px;
+  --breakpoint-nav: 1000px;
   --breakpoint-desktop: 1050px;
+}
+
+:root {
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+/*
+ * iOS Safari zooms the page into any field whose text is under 16px and doesn't zoom back
+ * out. On touch screens, fields use 16px text.
+ */
+@media (pointer: coarse) {
+  :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    font-size: max(16px, 1em);
+  }
 }
 
 html {
   font-size: 14px;
+  /* iOS Safari: don't enlarge text when the phone turns to landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  overflow-wrap: break-word;
+}
+
+img,
+video {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:where(
+  button,
+  select,
+  textarea,
+  input:not([type="checkbox"], [type="radio"]),
+  [role="button"],
+  nav a,
+  label:has(input[type="checkbox"], input[type="radio"])
+) {
+  min-block-size: var(--target-size);
+}
+
+:where([role="button"], nav a, label:has(input[type="checkbox"], input[type="radio"])) {
+  display: inline-flex;
+  align-items: center;
+}
+
+.responsive-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+@container (width < 600px) {
+  table[data-responsive-stack],
+  table[data-responsive-stack] thead,
+  table[data-responsive-stack] tbody,
+  table[data-responsive-stack] tr,
+  table[data-responsive-stack] th,
+  table[data-responsive-stack] td {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  table[data-responsive-stack] thead {
+    display: none;
+  }
+
+  table[data-responsive-stack] tbody tr {
+    padding: 0.75rem 1rem;
+  }
+
+  table[data-responsive-stack] tbody td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+  }
+
+  table[data-responsive-stack] td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  table[data-responsive-stack] td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  table[data-responsive-stack] td:nth-child(4)::before {
+    content: var(--label-4) ": ";
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  table[data-responsive-stack] td:nth-child(5)::before {
+    content: var(--label-5) ": ";
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
 }
 
 :focus-visible {
@@ -55,5 +195,61 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * KOT printing (build plan task 3.7) and bill printing (task 4.2, §10.9). The slip is
+ * rendered into .kot-print or .bill-print (hidden on screen); printing shows only the
+ * slip, sized for 58 mm or 80 mm thermal paper, or A4 for bills. No colours.
+ */
+.kot-print,
+.bill-print {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .kot-print,
+  .kot-print *,
+  .bill-print,
+  .bill-print * {
+    visibility: visible;
+  }
+  .kot-print,
+  .bill-print {
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 0;
+    padding: 2mm;
+    color: #000;
+    background: #fff;
+    font-family: ui-monospace, "Cascadia Mono", Menlo, monospace;
+  }
+  .kot-print[data-width="58"],
+  .bill-print[data-width="58"] {
+    width: 58mm;
+    font-size: 11px;
+  }
+  .kot-print[data-width="80"],
+  .bill-print[data-width="80"] {
+    width: 80mm;
+    font-size: 13px;
+  }
+  .bill-print[data-width="A4"] {
+    width: 190mm;
+    padding: 10mm;
+    font-size: 12px;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .bill-print hr {
+    border: 0;
+    border-top: 1px dashed #000;
+    margin: 1.5mm 0;
   }
 }

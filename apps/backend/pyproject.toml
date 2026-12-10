@@ -16,6 +16,7 @@ dependencies = [
     "gunicorn==27.0.1",
     "whitenoise==6.12.0",
     "python-json-logger==4.2.0",
+    "argon2-cffi==25.1.0",
 ]
 
 [dependency-groups]
@@ -24,6 +25,10 @@ dev = [
     "pytest-django==4.14.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.6",
+    "mypy==2.4.1",
+    "django-stubs[compatible-mypy]==6.1.3",
+    "djangorestframework-stubs[compatible-mypy]==3.18.2",
+    "celery-types==0.26.0",
 ]
 
 [tool.uv]
@@ -43,6 +48,31 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106"]
 "config/settings/*.py" = ["S105", "F405", "F403"]
+
+[tool.mypy]
+python_version = "3.13"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+exclude = ["/migrations/"]
+check_untyped_defs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+# Tests are checked, but test functions needn't annotate fixtures and return types.
+module = ["tests.*"]
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+# No type information published for these.
+module = ["django_tenants.*", "environ.*"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
 
 [tool.pytest.ini_options]
 python_files = ["test_*.py"]

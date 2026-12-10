@@ -14,9 +14,9 @@ from common.money import (
 
 def test_floats_are_rejected():
     with pytest.raises(TypeError):
-        to_decimal(0.1)
+        to_decimal(0.1)  # type: ignore[arg-type]  # the runtime guard is under test
     with pytest.raises(TypeError):
-        round_money(280.0)
+        round_money(280.0)  # type: ignore[arg-type]
 
 
 def test_bools_are_rejected():

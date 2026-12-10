@@ -8,7 +8,8 @@
  * - Flaky network (build plan §6.8): timeouts, network errors and 502/503/504 are retried
  *   up to 3 times with backoff, but ONLY for reads or writes that carry an idempotency
  *   key, so a retry can never create a second order or payment.
- * - 401 calls the registered unauthorized handler (redirect to /login, Sprint 1).
+ * - 401 calls the registered unauthorized handler: the tenant app's SessionProvider
+ *   registers one that sends the user to /login (components/session/SessionProvider.tsx).
  */
 
 import { ApiError, apiErrorFromResponse, CLIENT_ERROR_CODES } from "./errors";
@@ -88,7 +89,9 @@ export async function apiFetch<T>(path: string, options: ApiRequestOptions = {})
   const retries = options.retries ?? (canRetry ? 3 : 0);
 
   const headers: Record<string, string> = { Accept: "application/json", ...options.headers };
-  if (options.body !== undefined) headers["Content-Type"] = "application/json";
+  // FormData (file uploads) sets its own multipart Content-Type with the boundary.
+  const isForm = typeof FormData !== "undefined" && options.body instanceof FormData;
+  if (options.body !== undefined && !isForm) headers["Content-Type"] = "application/json";
   if (!safe) {
     const csrf = readCookie("csrftoken");
     if (csrf) headers["X-CSRFToken"] = csrf;
@@ -99,7 +102,12 @@ export async function apiFetch<T>(path: string, options: ApiRequestOptions = {})
     method,
     headers,
     credentials: "same-origin",
-    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    body:
+      options.body === undefined
+        ? undefined
+        : isForm
+          ? (options.body as FormData)
+          : JSON.stringify(options.body),
   };
 
   let lastError: ApiError | null = null;
@@ -122,8 +130,9 @@ export async function apiFetch<T>(path: string, options: ApiRequestOptions = {})
     }
 
     if (response.ok) {
-      if (response.status === 204) return undefined as T;
-      return (await response.json()) as T;
+      // 204, and 202 "accepted" answers like password reset, have no body.
+      const text = response.status === 204 ? "" : await response.text();
+      return (text ? JSON.parse(text) : undefined) as T;
     }
 
     const body: unknown = await response.json().catch(() => null);

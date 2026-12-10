@@ -13,7 +13,8 @@ def test_create_public_tenant_is_idempotent():
     call_command("create_public_tenant", verbosity=0)
     call_command("create_public_tenant", verbosity=0)
     assert Client.objects.filter(schema_name="public").count() == 1
-    assert set(Domain.objects.values_list("domain", flat=True)) == {
+    public = Client.objects.get(schema_name="public")
+    assert set(Domain.objects.filter(tenant=public).values_list("domain", flat=True)) == {
         "localhost",
         "www.localhost",
         "admin.localhost",

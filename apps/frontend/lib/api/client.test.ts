@@ -46,6 +46,16 @@ describe("requests", () => {
     expect(headers()["Content-Type"]).toBe("application/json");
   });
 
+  it("sends FormData untouched, letting the browser set the multipart boundary", async () => {
+    fetchMock.mockResolvedValue(json(200, { ok: true }));
+    const form = new FormData();
+    form.append("dry_run", "true");
+    await apiFetch("/menu/import", { method: "POST", body: form });
+    expect(init().body).toBe(form);
+    expect(headers()["Content-Type"]).toBeUndefined();
+    expect(headers()["X-CSRFToken"]).toBe("csrf-abc");
+  });
+
   it("does not send CSRF on reads", async () => {
     fetchMock.mockResolvedValue(json(200, {}));
     await apiFetch("/orders/");
@@ -55,6 +65,11 @@ describe("requests", () => {
   it("returns undefined for 204", async () => {
     fetchMock.mockResolvedValue(new Response(null, { status: 204 }));
     await expect(apiFetch("/x", { method: "DELETE" })).resolves.toBeUndefined();
+  });
+
+  it("returns undefined for an empty 202 (password reset request)", async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 202 }));
+    await expect(apiFetch("/auth/password/reset", { method: "POST", body: {} })).resolves.toBeUndefined();
   });
 });
 

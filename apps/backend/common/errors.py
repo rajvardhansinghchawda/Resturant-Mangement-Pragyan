@@ -27,6 +27,10 @@ logger = logging.getLogger(__name__)
 class ErrorCode:
     VALIDATION_ERROR = "validation_error"
     IDEMPOTENCY_KEY_REQUIRED = "idempotency_key_required"
+    # Wrong email/password, or no active membership on this tenant: one code for all,
+    # so the response never tells which (no account enumeration). 400, not 401, so the
+    # frontend's "401 -> go to login" handler doesn't fire on the login form itself.
+    INVALID_CREDENTIALS = "invalid_credentials"
     NOT_AUTHENTICATED = "not_authenticated"
     SESSION_TENANT_MISMATCH = "session_tenant_mismatch"
     PERMISSION_DENIED = "permission_denied"
@@ -54,6 +58,7 @@ class ErrorCode:
 DEFAULT_STATUS: dict[str, int] = {
     ErrorCode.VALIDATION_ERROR: 400,
     ErrorCode.IDEMPOTENCY_KEY_REQUIRED: 400,
+    ErrorCode.INVALID_CREDENTIALS: 400,
     ErrorCode.NOT_AUTHENTICATED: 401,
     ErrorCode.SESSION_TENANT_MISMATCH: 401,
     ErrorCode.PERMISSION_DENIED: 403,
@@ -175,9 +180,10 @@ def api_exception_handler(exc: Exception, context: dict) -> Response:
     elif isinstance(exc, drf_exc.Throttled):
         code, status_code = ErrorCode.THROTTLED, 429
         message, details = "Too many requests. Please wait and try again.", {}
-        if exc.wait is not None:  # DRF already rounds wait up to whole seconds
-            headers["Retry-After"] = str(int(exc.wait))
-            details = {"retry_after_seconds": int(exc.wait)}
+        wait = getattr(exc, "wait", None)  # set by DRF; missing from the type stubs
+        if wait is not None:  # DRF already rounds wait up to whole seconds
+            headers["Retry-After"] = str(int(wait))
+            details = {"retry_after_seconds": int(wait)}
     elif isinstance(exc, drf_exc.APIException):
         code = str(exc.default_code)
         status_code, message, details = exc.status_code, str(exc.detail), {}
@@ -191,6 +197,11 @@ def api_exception_handler(exc: Exception, context: dict) -> Response:
 
 
 # --- Non-DRF views (Django handler404/handler500, unknown tenant host) -------------------
+
+
+def json_error(code: str, message: str, details: dict[str, Any] | None = None) -> JsonResponse:
+    """The error envelope as a plain Django response, for middleware (outside DRF)."""
+    return JsonResponse(error_body(code, message, details), status=DEFAULT_STATUS.get(code, 400))
 
 
 def tenant_not_found_view(request: HttpRequest) -> JsonResponse:

@@ -57,7 +57,7 @@ def test_walker_detects_list_views():
 
 def _page_size(paginator, query: str) -> int:
     request = Request(APIRequestFactory().get(f"/x/{query}"))
-    return paginator.get_page_size(request)
+    return int(paginator.get_page_size(request))
 
 
 def test_standard_defaults_and_clamp():
