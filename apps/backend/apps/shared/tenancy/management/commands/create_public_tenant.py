@@ -16,7 +16,7 @@ class Command(BaseCommand):
     help = "Create (or repair) the public tenant and the apex/www/admin domains."
 
     @transaction.atomic
-    def handle(self, *args, **options) -> None:
+    def handle(self, *args: object, **options: object) -> None:
         schema = get_public_schema_name()
         tenant, created = Client.objects.get_or_create(
             schema_name=schema,

@@ -1,7 +1,15 @@
-import { AppShell } from "@/components/layout/AppShell";
-import { DEFAULT_BRANDING } from "@/lib/branding";
+import { TenantShell } from "@/components/layout/TenantShell";
+import { SessionProvider } from "@/components/session/SessionProvider";
 
-// Branding comes from /api/v1/tenant/context once Sprint 1 adds it.
+/**
+ * Every page in this group needs a signed-in member of the restaurant on this hostname.
+ * SessionProvider loads /tenant/context and /auth/me in the browser and sends anyone
+ * else to /login; TenantShell then draws the branded, permission-aware app shell.
+ */
 export default function TenantLayout({ children }: LayoutProps<"/">) {
-  return <AppShell branding={DEFAULT_BRANDING}>{children}</AppShell>;
+  return (
+    <SessionProvider>
+      <TenantShell>{children}</TenantShell>
+    </SessionProvider>
+  );
 }
