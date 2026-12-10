@@ -32,6 +32,7 @@ SHARED_APPS = [
     "django_tenants",  # must be first
     "apps.shared.tenancy",
     "apps.shared.identity",
+    "apps.shared.platform_audit",
     "django.contrib.contenttypes",
     "django.contrib.auth",
     "django.contrib.sessions",
@@ -46,6 +47,16 @@ TENANT_APPS = [
     # in every schema (PRD §7.2). Tenant apps are added sprint by sprint.
     "django.contrib.contenttypes",
     "django.contrib.auth",
+    "apps.tenant.outlets",
+    "apps.tenant.access",
+    "apps.tenant.audit",
+    "apps.tenant.restaurant",
+    "apps.tenant.menu",
+    "apps.tenant.idempotency",
+    "apps.tenant.orders",
+    "apps.tenant.billing",
+    "apps.tenant.inventory",
+    "apps.tenant.reports",
 ]
 
 INSTALLED_APPS = SHARED_APPS + [app for app in TENANT_APPS if app not in SHARED_APPS]
@@ -56,6 +67,9 @@ PUBLIC_SCHEMA_URLCONF = "config.urls_public"
 ROOT_URLCONF = "config.urls_tenant"
 # An unknown host gets a JSON 404 and never falls back to another tenant (edge case T7).
 DEFAULT_NOT_FOUND_TENANT_VIEW = "common.errors.tenant_not_found_view"
+# A new tenant may not adopt a schema that already exists (e.g. left over from a
+# deleted tenant): provisioning would otherwise silently reuse its tables.
+TENANT_REJECT_EXISTING_SCHEMA = True
 
 AUTH_USER_MODEL = "identity.User"
 
@@ -70,10 +84,13 @@ MIDDLEWARE = [
     "django_tenants.middleware.main.TenantMainMiddleware",
     "django.middleware.security.SecurityMiddleware",
     # prod.py inserts WhiteNoise here (serves collected static under /api/static/).
+    "common.timezone.UtcApiMiddleware",  # API datetimes are rendered in UTC
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Tenant status (423 when suspended) and session-to-tenant binding (401 on mismatch).
+    "apps.shared.identity.middleware.TenantSessionMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -119,14 +136,32 @@ CACHES = {
 }
 
 # --- Auth / sessions -----------------------------------------------------------------
-# Sprint 1 replaces the default session model with a public-schema model that also
-# stores user_id and tenant schema (docs/ADR/0003-session-store.md).
+# Database sessions in the public schema with user_id and tenant_schema columns, so a
+# session is bound to one tenant and can be revoked at once (docs/ADR/0003).
 
+SESSION_ENGINE = "apps.shared.identity.session_store"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_AGE = 60 * 60 * 12
+# AUTH-10: idle timeout (default 12 h, for POS devices) and absolute timeout (7 days).
+SESSION_COOKIE_AGE = env.int("SESSION_IDLE_TIMEOUT_SECONDS", default=60 * 60 * 12)
+SESSION_ABSOLUTE_TIMEOUT_SECONDS = env.int(
+    "SESSION_ABSOLUTE_TIMEOUT_SECONDS", default=60 * 60 * 24 * 7
+)
+# The idle clock is pushed forward at most this often (a DB write), not on every request.
+SESSION_ACTIVITY_REFRESH_SECONDS = 300
 CSRF_COOKIE_SAMESITE = "Lax"
 # Cookies are host-only (no SESSION_COOKIE_DOMAIN) so sessions never cross subdomains.
+
+# AUTH-03: reset links work once, for 30 minutes.
+PASSWORD_RESET_TIMEOUT = 30 * 60
+
+# AUTH-02: Argon2 first; the others still verify older hashes (upgraded on next login).
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+    "django.contrib.auth.hashers.ScryptPasswordHasher",
+]
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -169,6 +204,10 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "EXCEPTION_HANDLER": "common.errors.api_exception_handler",
     "COERCE_DECIMAL_TO_STRING": True,  # money goes over the wire as "280.00"
+    # Scoped throttles (PRD §15.6). Login has its own lockout (identity/throttling.py).
+    "DEFAULT_THROTTLE_RATES": {"password_reset": "10/hour"},
+    # The proxy appends the client address to X-Forwarded-For; use that last entry.
+    "NUM_PROXIES": 1,
 }
 
 SPECTACULAR_SETTINGS = {
@@ -178,6 +217,31 @@ SPECTACULAR_SETTINGS = {
     "SERVE_INCLUDE_SCHEMA": False,
     "SCHEMA_PATH_PREFIX": r"/api/v1",
     "COMPONENT_SPLIT_REQUEST": True,
+    # Several models have a field called "status" or "kind"; name each choice set.
+    "ENUM_NAME_OVERRIDES": {
+        "OrderStatusEnum": "apps.tenant.orders.models.OrderStatus",
+        "OrderItemStatusEnum": "apps.tenant.orders.models.OrderItem.Status",
+        "TicketStatusEnum": "apps.tenant.orders.models.KitchenTicket.Status",
+        "TicketStatusTargetEnum": "apps.tenant.orders.models.TICKET_STATUS_TARGETS",
+        "TicketKindEnum": "apps.tenant.orders.models.KitchenTicket.Kind",
+        "InvoiceStatusEnum": "apps.tenant.billing.models.InvoiceStatus",
+        "BillTypeEnum": "apps.tenant.billing.models.BillType",
+        "DiscountKindEnum": "apps.tenant.billing.models.DiscountKind",
+        "TaxComponentEnum": "apps.tenant.billing.models.InvoiceTax.Component",
+        "PaymentMethodEnum": "apps.tenant.billing.models.PaymentMethod",
+        "PaymentStatusEnum": "apps.tenant.billing.models.Payment.Status",
+        "CashMovementKindEnum": "apps.tenant.billing.models.CashMovement.Kind",
+        "CashSessionStatusEnum": "apps.tenant.billing.models.CashierSession.Status",
+        "CreditNoteModeEnum": "apps.tenant.billing.models.CreditNote.Mode",
+        "CreditNotePartEnum": "apps.tenant.billing.models.CreditNoteLine.Part",
+        "AfterVoidEnum": "apps.tenant.billing.models.AFTER_VOID_CHOICES",
+        "DimensionEnum": "apps.tenant.inventory.models.Dimension",
+        "MovementTypeEnum": "apps.tenant.inventory.models.MovementType",
+        "WastageReasonEnum": "apps.tenant.inventory.models.WastageReason",
+        "AdjustmentDirectionEnum": "apps.tenant.inventory.models.StockAdjustment.Direction",
+        "StockCountStatusEnum": "apps.tenant.inventory.models.StockCount.Status",
+        "StockStatusEnum": "apps.tenant.inventory.selectors.STATUSES",
+    },
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
     # The one error envelope (common/errors.py), so the frontend gets a generated type.
     "APPEND_COMPONENTS": {
@@ -207,6 +271,8 @@ SPECTACULAR_SETTINGS = {
 CELERY_BROKER_URL = env("CELERY_BROKER_URL", default="redis://redis:6379/2")
 CELERY_RESULT_BACKEND = None
 CELERY_TASK_DEFAULT_QUEUE = "default"
+# Queues are chosen here, not on the task (the task attribute is deprecated in Celery 6).
+CELERY_TASK_ROUTES = {"identity.send_password_email": {"queue": "notifications"}}
 CELERY_TASK_ACKS_LATE = True
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 CELERY_TASK_TIME_LIMIT = 300
@@ -219,6 +285,11 @@ CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 EMAIL_HOST = env("EMAIL_HOST", default="mailpit")
 EMAIL_PORT = env.int("EMAIL_PORT", default=1025)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Restaurant OS <no-reply@localhost>")
+
+# Links in emails sent outside a request (e.g. the owner's set-password email at
+# provisioning): <APP_SCHEME>://<slug>.<BASE_DOMAIN>[:APP_PORT]/...
+APP_SCHEME = env("APP_SCHEME", default="http")
+APP_PORT = env("APP_PORT", default="")
 
 # --- Object storage (S3-compatible; wired into Django in Sprint 2 for menu images) ---------
 

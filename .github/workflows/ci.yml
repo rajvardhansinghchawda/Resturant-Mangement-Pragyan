@@ -47,7 +47,8 @@ jobs:
       CELERY_BROKER_URL: redis://localhost:6379/2
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      # setup-uv publishes no floating major tag (@v10 doesn't exist); pin the full version.
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.13"
           enable-cache: true
@@ -57,6 +58,8 @@ jobs:
         run: |
           uv run ruff check .
           uv run ruff format --check .
+      - name: Type check
+        run: uv run mypy .
       - name: Django checks
         run: |
           uv run python manage.py check
@@ -116,8 +119,24 @@ jobs:
               .env.example > .env
       - name: Start the stack and wait for every health check
         run: docker compose up -d --build --wait --wait-timeout 300
+      - name: Provision two tenants side by side (Sprint 1 gate)
+        run: |
+          pw=$(openssl rand -hex 12)
+          echo "SMOKE_PASSWORD=$pw" >> "$GITHUB_ENV"   # smoke.sh logs in as both owners
+          for t in "desirasoi:Desi Rasoi" "testcafe:Test Cafe"; do
+            docker compose exec -T backend python manage.py provision_tenant \
+              --slug "${t%%:*}" --name "${t#*:}" --owner-email "owner@${t%%:*}.test" \
+              --owner-password "$pw"
+          done
+      - name: Set up Desi Rasoi from the seed (Sprint 2 gate)
+        run: |
+          docker compose exec -T backend python manage.py seed_desi_rasoi
+          docker compose exec -T backend python manage.py seed_desi_rasoi   # must be re-runnable
       - name: Smoke test through the proxy
         run: scripts/smoke.sh
+      - name: Two devices at once, real parallel requests (Sprint 3 gate)
+        # --serve 3: the compose backend runs one gunicorn worker, which would queue the requests.
+        run: docker compose exec -T backend python tools/concurrency_check.py --serve 3 --password "$SMOKE_PASSWORD"
       - name: Logs on failure
         if: failure()
         run: docker compose logs --no-color

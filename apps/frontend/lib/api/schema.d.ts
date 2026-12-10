@@ -3,10 +3,2776 @@
  * Do not make direct changes to the file.
  */
 
-export type paths = Record<string, never>;
+export interface paths {
+    "/api/v1/approvals/approvers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description People who can approve ``permission`` in ``outlet`` with their PIN (the list the
+         *     POS shows when an action needs a manager).
+         */
+        get: operations["approvals_approvers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/areas/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["areas_list"];
+        put?: never;
+        post: operations["areas_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/areas/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["areas_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["areas_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/audit/events/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["audit_events_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/csrf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Sets the ``csrftoken`` cookie. Call once before the login form posts. */
+        get: operations["auth_csrf_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["auth_login_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Ends this session. Safe to call when already logged out. */
+        post: operations["auth_logout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["auth_me_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["auth_password_change_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["auth_password_reset_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/reset/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["auth_password_reset_confirm_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/pin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Set or replace your own manager PIN. Asks for your password again. */
+        put: operations["auth_pin_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cash-sessions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Drawers: your own, or everyone's at your outlets with ``cash_session.manage``.
+         *     POST opens your drawer at an outlet.
+         */
+        get: operations["cash_sessions_list"];
+        put?: never;
+        /**
+         * @description Drawers: your own, or everyone's at your outlets with ``cash_session.manage``.
+         *     POST opens your drawer at an outlet.
+         */
+        post: operations["cash_sessions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cash-sessions/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["cash_sessions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cash-sessions/{public_id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Count the drawer and close it. A difference above the outlet's limit needs a note,
+         *     and a manager (``cash_session.manage``, or their PIN).
+         */
+        post: operations["cash_sessions_close_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cash-sessions/{public_id}/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Petty cash into or out of an open drawer. */
+        post: operations["cash_sessions_movements_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cash-sessions/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Your open drawer at an outlet, or ``{"session": null}``. */
+        get: operations["cash_sessions_current_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/credit-notes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["credit_notes_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/credit-notes/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["credit_notes_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/credit-notes/{public_id}/print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["credit_notes_print_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["dashboard_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/day-end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["day_end_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/day-end/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["day_end_close_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/day-end/print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["day_end_print_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/floor/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Every active table of an outlet by area, with its state (FREE / OCCUPIED /
+         *     BILL_PRINTED) and its open order. Worked out from orders and their invoices, never
+         *     stored (§9.7).
+         */
+        get: operations["floor_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/adjustments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Manual adjustment in or out, with a reason. Out can't go below zero. */
+        get: operations["inventory_adjustments_list"];
+        put?: never;
+        /** @description Manual adjustment in or out, with a reason. Out can't go below zero. */
+        post: operations["inventory_adjustments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inventory_counts_list"];
+        put?: never;
+        post: operations["inventory_counts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inventory_counts_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/{public_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["inventory_counts_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/{public_id}/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Save counted quantities (in the unit given, default the base unit); null clears. */
+        post: operations["inventory_counts_entries_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/counts/{public_id}/post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Post the count: variances against the system quantity now become adjustments. */
+        post: operations["inventory_counts_post_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/ingredients/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inventory_ingredients_list"];
+        put?: never;
+        post: operations["inventory_ingredients_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/ingredients/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inventory_ingredients_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["inventory_ingredients_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/inventory/ingredients/{public_id}/levels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Reorder and critical levels (base units) of one ingredient at one outlet. */
+        put: operations["inventory_ingredients_levels_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/modifier-recipes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Every active modifier option and what it uses ("Extra cheese" = 30 g cheese). */
+        get: operations["inventory_modifier_recipes_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/modifier-recipes/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["inventory_modifier_recipes_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/movements/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The stock ledger, newest first (cursor pagination). */
+        get: operations["inventory_movements_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/opening-stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Opening stock, once per outlet and ingredient. ``rate`` is the cost per unit typed. */
+        post: operations["inventory_opening_stock_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description What a quantity typed in some unit means in base units and rupees, and whether
+         *     it would need a manager (edge case I17: kg typed instead of g).
+         */
+        post: operations["inventory_preview_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/receipts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inventory_receipts_list"];
+        put?: never;
+        post: operations["inventory_receipts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/receipts/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inventory_receipts_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/recipe-coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Recipe coverage % (build plan §12.5): menu items with a recipe, and the share of
+         *     quantity sold (by business date) that had one.
+         */
+        get: operations["inventory_recipe_coverage_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/recipes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inventory_recipes_list"];
+        put?: never;
+        post: operations["inventory_recipes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/recipes/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inventory_recipes_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["inventory_recipes_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/inventory/stock/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Stock on hand at one outlet. ``status=low`` = low, critical or negative. */
+        get: operations["inventory_stock_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/stock/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Counts per alert status, stock value and the worst 10 alerts (dashboard widget). */
+        get: operations["inventory_stock_summary_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/units/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["inventory_units_list"];
+        put?: never;
+        post: operations["inventory_units_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inventory/wastage/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Record wastage. It can't take stock below zero. Above the outlet's
+         *     ``wastage_approval_value`` it needs ``inventory.wastage.approve`` or a PIN.
+         */
+        get: operations["inventory_wastage_list"];
+        put?: never;
+        /**
+         * @description Record wastage. It can't take stock below zero. Above the outlet's
+         *     ``wastage_approval_value`` it needs ``inventory.wastage.approve`` or a PIN.
+         */
+        post: operations["inventory_wastage_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["invoices_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["invoices_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{public_id}/credit-note-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description What a refund would give back, with the tax reversed per component. Nothing is
+         *     saved or numbered.
+         */
+        post: operations["invoices_credit_note_preview_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{public_id}/credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Refund all or part of a paid bill with a credit note (own number series). */
+        post: operations["invoices_credit_notes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{public_id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Take payment for a bill: one tender, or several (a split bill). Needs your open cash
+         *     drawer at the bill's outlet. Only cash may be more than what is due.
+         */
+        post: operations["invoices_payments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{public_id}/print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description The invoice to print (58 mm, 80 mm or A4). Counts the print; the second and later
+         *     prints say DUPLICATE and are audited (§10.9).
+         */
+        post: operations["invoices_print_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{public_id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Void a bill with no money on it. The number is kept (VOIDED); the order stays open
+         *     to bill again, or ends.
+         */
+        post: operations["invoices_void_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kitchen/tickets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Kitchen display: tickets oldest first. ``status`` defaults to the ones still on
+         *     screen (NEW, PREPARING, READY); ``all`` or a comma list for history.
+         */
+        get: operations["kitchen_tickets_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kitchen/tickets/{public_id}/print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description The KOT to print (58/80 mm). Counts the print; the second and later prints say
+         *     REPRINT and are audited (build plan §9.5).
+         */
+        post: operations["kitchen_tickets_print_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kitchen/tickets/{public_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["kitchen_tickets_status_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["members_list"];
+        put?: never;
+        post: operations["members_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Base for views that act on one membership, found by its public_id. */
+        get: operations["members_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Base for views that act on one membership, found by its public_id. */
+        patch: operations["members_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/members/{public_id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Deactivate: the person is logged out on this tenant at once and can't log in. */
+        post: operations["members_deactivate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/{public_id}/reactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Base for views that act on one membership, found by its public_id. */
+        post: operations["members_reactivate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/menu/categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["menu_categories_list"];
+        put?: never;
+        post: operations["menu_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/menu/categories/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["menu_categories_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["menu_categories_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/menu/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Import items from a CSV file. All or nothing: on any problem, nothing is saved
+         *     and ``error.details.rows`` lists each one as {line, column, message}.
+         */
+        post: operations["menu_import_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/menu/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["menu_items_list"];
+        put?: never;
+        post: operations["menu_items_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/menu/items/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["menu_items_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["menu_items_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/menu/items/{public_id}/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Mark an item sold out ("86") at one outlet, or available again. Audited. */
+        patch: operations["menu_items_availability_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/menu/items/{public_id}/outlets/{outlet_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description This outlet's price and kitchen station for the item. */
+        patch: operations["menu_items_outlets_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/menu/modifier-groups/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["menu_modifier_groups_list"];
+        put?: never;
+        post: operations["menu_modifier_groups_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/menu/modifier-groups/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["menu_modifier_groups_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["menu_modifier_groups_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/menu/pos-menu/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Everything the POS needs to show the menu of one outlet. Send the ETag back in
+         *     ``If-None-Match``: 304 means your copy is current.
+         */
+        get: operations["menu_pos_menu_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["orders_list"];
+        put?: never;
+        post: operations["orders_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["orders_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["orders_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/bill-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description The bill for an order as it would be issued now: totals, discount, tax rows and
+         *     whether the discount needs a manager. Nothing is saved or numbered.
+         */
+        post: operations["orders_bill_preview_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Cancel before the kitchen starts. Drafts: their creator or a manager. Placed:
+         *     a manager, front staff within the cancel window, or anyone else with a PIN.
+         */
+        post: operations["orders_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/hold": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["orders_hold_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/invoice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Issue the bill: the invoice gets its number now. A discount above your limit needs
+         *     ``approval`` (a manager's id and PIN).
+         */
+        post: operations["orders_invoice_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["orders_items_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/items/{item_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Cancel a line, or part of it. After the KOT went out this needs
+         *     ``orders.cancel_after_kot``, or the request permission plus a manager's PIN.
+         */
+        post: operations["orders_items_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/move-table": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["orders_move_table_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/place": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["orders_place_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["orders_resume_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/send-kot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["orders_send_kot_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Accept or start (kitchen), serve (front of house). READY is set by the tickets,
+         *     except at outlets that work without a kitchen display (edge case O17).
+         */
+        post: operations["orders_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/{public_id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Void an order the kitchen has started (walk-out, complaint). Manager, or the
+         *     request permission plus a manager's PIN.
+         */
+        post: operations["orders_void_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/outlets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Outlets the current user works in (Owner and Admin: all active outlets). */
+        get: operations["outlets_list"];
+        put?: never;
+        /** @description Outlets the current user works in (Owner and Admin: all active outlets). */
+        post: operations["outlets_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/outlets/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description One outlet. Another outlet of this tenant -> 403 outlet_forbidden; an outlet of
+         *     another tenant isn't in this schema at all -> 404.
+         */
+        get: operations["outlets_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * @description One outlet. Another outlet of this tenant -> 403 outlet_forbidden; an outlet of
+         *     another tenant isn't in this schema at all -> 404.
+         */
+        patch: operations["outlets_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/outlets/{public_id}/settings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Settings of one outlet: rounding, service charge, staff limits, thresholds. */
+        get: operations["outlets_settings_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Settings of one outlet: rounding, service charge, staff limits, thresholds. */
+        patch: operations["outlets_settings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/payments/{public_id}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description B8: reverse a payment that didn't really happen (e.g. a failed UPI transfer). Only
+         *     on the day it was taken, while its cash drawer is open.
+         */
+        post: operations["payments_reverse_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/cash-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_cash_sessions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_categories_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/consumption": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_consumption_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/daily-sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_daily_sales_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/exceptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_exceptions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_items_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/kitchen-timing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_kitchen_timing_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/order-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_order_types_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_payments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/stock-movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_stock_movements_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/stock-on-hand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_stock_on_hand_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/tax": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_tax_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/wastage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One report. ``definition`` is set per URL (urls.py). */
+        get: operations["reports_wastage_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/go-live/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description The go-live checklist (PRD SET-09). ``ready`` is true when every required check
+         *     passes.
+         */
+        get: operations["settings_go_live_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/invoice-series/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Series rows, newest financial year first. Opening this list makes sure every
+         *     active outlet has this year's rows, so the owner can set prefixes before the first
+         *     bill.
+         */
+        get: operations["settings_invoice_series_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/invoice-series/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["settings_invoice_series_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/settings/profile/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["settings_profile_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["settings_profile_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/settings/tax-categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["settings_tax_categories_list"];
+        put?: never;
+        post: operations["settings_tax_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/tax-categories/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["settings_tax_categories_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["settings_tax_categories_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/settings/tax-categories/{public_id}/rates/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["settings_tax_categories_rates_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/tax-configurations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["settings_tax_configurations_list"];
+        put?: never;
+        post: operations["settings_tax_configurations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings/tax-configurations/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["settings_tax_configurations_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/settings/tax-rates/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["settings_tax_rates_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/settings/tax-verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Tick (or untick) "Tax setup verified". Any later tax change unticks it. */
+        post: operations["settings_tax_verification_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stations_list"];
+        put?: never;
+        post: operations["stations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stations/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["stations_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/tables/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tables_list"];
+        put?: never;
+        post: operations["tables_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tables/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tables_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["tables_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/tenant/context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Name and branding of the restaurant this host belongs to. Public: the login page
+         *     shows it before anyone signs in. Branding comes from the RestaurantProfile; the
+         *     subtitle is "<outlet> · <city>" when there is one outlet, else the city.
+         */
+        get: operations["tenant_context_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+}
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Adjustment: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly ingredient: string;
+            readonly ingredient_name: string;
+            direction: components["schemas"]["AdjustmentDirectionEnum"];
+            /** Format: decimal */
+            quantity: string;
+            readonly uom: string;
+            /** Format: decimal */
+            base_quantity: string;
+            readonly base_uom: string;
+            reason: string;
+            note?: string;
+            /** Format: decimal */
+            unit_cost?: string;
+            /** Format: decimal */
+            value?: string;
+            /** Format: date */
+            business_date: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `IN` - In (found more)
+         *     * `OUT` - Out (missing)
+         * @enum {string}
+         */
+        AdjustmentDirectionEnum: "IN" | "OUT";
+        AdjustmentInputRequest: {
+            /** Format: uuid */
+            outlet: string;
+            /** Format: uuid */
+            ingredient: string;
+            direction: components["schemas"]["AdjustmentDirectionEnum"];
+            /** Format: decimal */
+            quantity: string;
+            uom?: string | null;
+            reason: string;
+            /** @default  */
+            note: string;
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        /**
+         * @description * `REBILL` - Keep the order open to bill again
+         *     * `END` - End the order too
+         * @enum {string}
+         */
+        AfterVoidEnum: "REBILL" | "END";
+        ApprovalRequest: {
+            /** Format: uuid */
+            approver_id: string;
+            pin: string;
+        };
+        Approver: {
+            /**
+             * Format: uuid
+             * @description Send as approval.approver_id
+             */
+            public_id: string;
+            full_name: string;
+            role: string;
+        };
+        Area: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            readonly name: string;
+            readonly sort_order: number;
+            readonly is_active: boolean;
+            readonly version: number;
+        };
+        AuditEvent: {
+            /** Format: uuid */
+            public_id: string;
+            /** Format: date-time */
+            created_at: string;
+            action: string;
+            actor: components["schemas"]["AuditUser"] | null;
+            actor_role: string;
+            approver: components["schemas"]["AuditUser"] | null;
+            outlet: components["schemas"]["AuditOutlet"] | null;
+            target_type: string;
+            target_id: string;
+            data: {
+                [key: string]: unknown;
+            };
+            ip: string | null;
+            request_id: string;
+        };
+        AuditOutlet: {
+            /** Format: uuid */
+            public_id: string;
+            name: string;
+        };
+        AuditUser: {
+            /** Format: uuid */
+            public_id: string;
+            /** Format: email */
+            email: string;
+            full_name: string;
+        };
+        BillPreview: {
+            readonly bill_type: components["schemas"]["BillTypeEnum"];
+            readonly prices_include_tax: boolean;
+            readonly lines: components["schemas"]["PreviewLine"][];
+            /** Format: decimal */
+            readonly subtotal: string;
+            /** Format: decimal */
+            readonly discount_total: string;
+            /** Format: decimal */
+            readonly order_discount_total: string;
+            /**
+             * Format: decimal
+             * @description The order discount as a % of the amount it applies to
+             */
+            readonly discount_pct: string;
+            /**
+             * Format: decimal
+             * @description Your own discount limit; null = no limit
+             */
+            readonly discount_limit_pct: string | null;
+            /** @description The discount is above your limit: a manager's PIN is needed */
+            readonly needs_approval: boolean;
+            /** Format: decimal */
+            readonly taxable_total: string;
+            /** Format: decimal */
+            readonly service_charge_pct: string;
+            /** Format: decimal */
+            readonly service_charge: string;
+            /** Format: decimal */
+            readonly service_charge_tax: string;
+            readonly service_charge_removable: boolean;
+            readonly taxes: components["schemas"]["TaxRow"][];
+            /** Format: decimal */
+            readonly tax_total: string;
+            /** Format: decimal */
+            readonly total_before_round: string;
+            /** Format: decimal */
+            readonly round_off: string;
+            /** Format: decimal */
+            readonly grand_total: string;
+        };
+        BillRequestRequest: {
+            discount?: components["schemas"]["DiscountInputRequest"] | null;
+            /** @default false */
+            remove_service_charge: boolean;
+        };
+        /**
+         * @description * `TAX_INVOICE` - Tax Invoice
+         *     * `BILL_OF_SUPPLY` - Bill of Supply
+         * @enum {string}
+         */
+        BillTypeEnum: "TAX_INVOICE" | "BILL_OF_SUPPLY";
+        /** @enum {unknown} */
+        BlankEnum: "";
+        Branding: {
+            name: string;
+            initial: string;
+            subtitle: string;
+            accent_color: string | null;
+            time_zone: string;
+        };
+        CancelRequest: {
+            /** @default  */
+            reason: string;
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        CarryOverRequest: {
+            /** Format: uuid */
+            order: string;
+            reason: string;
+        };
+        CashMovement: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly kind: components["schemas"]["CashMovementKindEnum"];
+            /** Format: decimal */
+            readonly amount: string;
+            readonly reason: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `PAY_IN` - Pay in
+         *     * `PAY_OUT` - Pay out
+         * @enum {string}
+         */
+        CashMovementKindEnum: "PAY_IN" | "PAY_OUT";
+        /**
+         * @description * `OPEN` - Open
+         *     * `CLOSED` - Closed
+         * @enum {string}
+         */
+        CashSessionStatusEnum: "OPEN" | "CLOSED";
+        CashierSession: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            readonly outlet_name: string;
+            readonly user_name: string;
+            readonly is_mine: boolean;
+            /** Format: date */
+            readonly business_date: string;
+            readonly status: components["schemas"]["CashSessionStatusEnum"];
+            /** Format: date-time */
+            readonly opened_at: string;
+            /** Format: decimal */
+            readonly opening_cash: string;
+            /** Format: date-time */
+            readonly closed_at: string | null;
+            /** Format: decimal */
+            readonly expected_cash: string;
+            /** Format: decimal */
+            readonly counted_cash: string | null;
+            /** Format: decimal */
+            readonly variance: string | null;
+            /** Format: decimal */
+            readonly variance_limit: string;
+            readonly notes: string;
+            readonly totals: components["schemas"]["SessionTotals"];
+            readonly movements: components["schemas"]["CashMovement"][];
+            readonly version: number;
+        };
+        Category: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly name: string;
+            readonly sort_order: number;
+            readonly is_active: boolean;
+            /** @default 0 */
+            readonly item_count: number;
+            readonly version: number;
+        };
+        CategoryUpdateResult: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly name: string;
+            readonly sort_order: number;
+            readonly is_active: boolean;
+            /** @default 0 */
+            readonly item_count: number;
+            readonly version: number;
+            readonly warnings: string[];
+        };
+        CloseSessionRequest: {
+            /** Format: decimal */
+            counted_cash: string;
+            /** @default  */
+            notes: string;
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        Column: {
+            key: string;
+            label: string;
+            /** @description text, money, qty, int, date or datetime */
+            kind: string;
+            /** @description ACTUAL or CALCULATED */
+            basis: string;
+        };
+        /**
+         * @description * `PLACED` - When the KOT is sent
+         *     * `READY` - When the kitchen marks it ready
+         * @enum {string}
+         */
+        ConsumptionTriggerEnum: "PLACED" | "READY";
+        Conversion: {
+            uom: string;
+            /** Format: decimal */
+            factor: string;
+        };
+        ConversionRequest: {
+            uom: string;
+            /** Format: decimal */
+            factor: string;
+        };
+        Count: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            readonly outlet_name: string;
+            status?: components["schemas"]["StockCountStatusEnum"];
+            note?: string;
+            /** Format: date-time */
+            readonly started_at: string;
+            /** Format: date-time */
+            posted_at?: string | null;
+            /** Format: date-time */
+            cancelled_at?: string | null;
+            /** Format: date */
+            business_date?: string | null;
+            /** Format: decimal */
+            variance_value?: string;
+            version?: number;
+            readonly lines_total: number;
+            readonly lines_counted: number;
+            readonly lines: components["schemas"]["CountLine"][];
+        };
+        CountEntriesRequest: {
+            entries: components["schemas"]["CountEntryRequest"][];
+        };
+        CountEntryRequest: {
+            /** Format: uuid */
+            ingredient: string;
+            /** Format: decimal */
+            quantity: string | null;
+            uom?: string | null;
+        };
+        CountLine: {
+            /** Format: uuid */
+            readonly ingredient: string;
+            readonly ingredient_name: string;
+            readonly category: string;
+            readonly base_uom: string;
+            /** Format: decimal */
+            system_qty_at_start: string;
+            /** Format: decimal */
+            counted_qty?: string | null;
+            /** Format: date-time */
+            counted_at?: string | null;
+            /** Format: decimal */
+            system_qty_at_post?: string | null;
+            /** Format: decimal */
+            variance_qty?: string | null;
+            /** Format: decimal */
+            unit_cost?: string | null;
+            /** Format: decimal */
+            variance_value?: string | null;
+        };
+        CountPostRequest: {
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        CountStartRequest: {
+            /** Format: uuid */
+            outlet: string;
+            ingredients?: string[];
+            /** @default  */
+            note: string;
+        };
+        CountSummary: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            readonly outlet_name: string;
+            status?: components["schemas"]["StockCountStatusEnum"];
+            note?: string;
+            /** Format: date-time */
+            readonly started_at: string;
+            /** Format: date-time */
+            posted_at?: string | null;
+            /** Format: date-time */
+            cancelled_at?: string | null;
+            /** Format: date */
+            business_date?: string | null;
+            /** Format: decimal */
+            variance_value?: string;
+            version?: number;
+            readonly lines_total: number;
+            readonly lines_counted: number;
+        };
+        CountTotal: {
+            count: number;
+            /** Format: decimal */
+            total: string;
+        };
+        Coverage: {
+            readonly menu_items: number;
+            readonly menu_items_with_recipe: number;
+            /** Format: decimal */
+            readonly menu_coverage_pct: string;
+            /** Format: decimal */
+            readonly sold_quantity: string;
+            /** Format: decimal */
+            readonly sold_with_recipe: string;
+            /** Format: decimal */
+            readonly sales_coverage_pct: string;
+            readonly items_without_recipe: components["schemas"]["CoverageItem"][];
+            readonly sold_without_recipe: components["schemas"]["CoverageItem"][];
+        };
+        CoverageItem: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly name: string;
+            readonly short_code: string;
+            /** Format: decimal */
+            readonly quantity: string;
+        };
+        CreditLineInputRequest: {
+            line_no: number;
+            /** Format: decimal */
+            quantity: string;
+        };
+        CreditNote: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly credit_note_no: string;
+            /** Format: uuid */
+            readonly invoice: string;
+            readonly invoice_no: string;
+            /** Format: date */
+            readonly business_date: string;
+            /** Format: date-time */
+            readonly issued_at: string;
+            readonly mode: components["schemas"]["CreditNoteModeEnum"];
+            readonly reason: string;
+            /** Format: decimal */
+            readonly total: string;
+            readonly refund_method: components["schemas"]["PaymentMethodEnum"];
+            /** Format: decimal */
+            readonly refund_paid: string;
+            readonly printed_count: number;
+            readonly fy: string;
+            readonly seller: components["schemas"]["Seller"];
+            readonly outlet_name: string;
+            /** Format: date-time */
+            readonly invoice_date: string;
+            readonly place_of_supply: string;
+            readonly customer_name: string;
+            /** Format: decimal */
+            readonly taxable_total: string;
+            /** Format: decimal */
+            readonly service_charge: string;
+            /** Format: decimal */
+            readonly cgst_total: string;
+            /** Format: decimal */
+            readonly sgst_total: string;
+            /** Format: decimal */
+            readonly igst_total: string;
+            /** Format: decimal */
+            readonly cess_total: string;
+            /** Format: decimal */
+            readonly tax_total: string;
+            /** Format: decimal */
+            readonly round_off: string;
+            readonly refund_reference: string;
+            readonly lines: components["schemas"]["CreditNoteLine"][];
+        };
+        CreditNoteIssueRequest: {
+            mode: components["schemas"]["CreditNoteModeEnum"];
+            lines?: components["schemas"]["CreditLineInputRequest"][];
+            /** Format: decimal */
+            amount?: string | null;
+            /** @default  */
+            refund_method: components["schemas"]["PaymentMethodEnum"] | components["schemas"]["BlankEnum"];
+            /** @default  */
+            refund_reference: string;
+            reason: string;
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        CreditNoteLine: {
+            readonly part: components["schemas"]["CreditNotePartEnum"];
+            readonly line_no: number | null;
+            readonly name: string;
+            /** @default  */
+            readonly hsn_sac: string;
+            /** Format: decimal */
+            readonly quantity: string;
+            /** Format: decimal */
+            readonly taxable: string;
+            /** Format: decimal */
+            readonly cgst: string;
+            /** Format: decimal */
+            readonly sgst: string;
+            /** Format: decimal */
+            readonly igst: string;
+            /** Format: decimal */
+            readonly cess: string;
+            /** Format: decimal */
+            readonly total: string;
+        };
+        /**
+         * @description * `FULL` - Everything not yet refunded
+         *     * `LINES` - Chosen lines and quantities
+         *     * `AMOUNT` - An amount
+         * @enum {string}
+         */
+        CreditNoteModeEnum: "FULL" | "LINES" | "AMOUNT";
+        /**
+         * @description * `LINE` - Line
+         *     * `SERVICE_CHARGE` - Service charge
+         *     * `ROUND_OFF` - Round-off
+         * @enum {string}
+         */
+        CreditNotePartEnum: "LINE" | "SERVICE_CHARGE" | "ROUND_OFF";
+        CreditNotePrint: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly credit_note_no: string;
+            /** Format: uuid */
+            readonly invoice: string;
+            readonly invoice_no: string;
+            /** Format: date */
+            readonly business_date: string;
+            /** Format: date-time */
+            readonly issued_at: string;
+            readonly mode: components["schemas"]["CreditNoteModeEnum"];
+            readonly reason: string;
+            /** Format: decimal */
+            readonly total: string;
+            readonly refund_method: components["schemas"]["PaymentMethodEnum"];
+            /** Format: decimal */
+            readonly refund_paid: string;
+            readonly printed_count: number;
+            readonly fy: string;
+            readonly seller: components["schemas"]["Seller"];
+            readonly outlet_name: string;
+            /** Format: date-time */
+            readonly invoice_date: string;
+            readonly place_of_supply: string;
+            readonly customer_name: string;
+            /** Format: decimal */
+            readonly taxable_total: string;
+            /** Format: decimal */
+            readonly service_charge: string;
+            /** Format: decimal */
+            readonly cgst_total: string;
+            /** Format: decimal */
+            readonly sgst_total: string;
+            /** Format: decimal */
+            readonly igst_total: string;
+            /** Format: decimal */
+            readonly cess_total: string;
+            /** Format: decimal */
+            readonly tax_total: string;
+            /** Format: decimal */
+            readonly round_off: string;
+            readonly refund_reference: string;
+            readonly lines: components["schemas"]["CreditNoteLine"][];
+            readonly duplicate: boolean;
+        };
+        CreditNoteSummary: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly credit_note_no: string;
+            /** Format: uuid */
+            readonly invoice: string;
+            readonly invoice_no: string;
+            /** Format: date */
+            readonly business_date: string;
+            /** Format: date-time */
+            readonly issued_at: string;
+            readonly mode: components["schemas"]["CreditNoteModeEnum"];
+            readonly reason: string;
+            /** Format: decimal */
+            readonly total: string;
+            readonly refund_method: components["schemas"]["PaymentMethodEnum"];
+            /** Format: decimal */
+            readonly refund_paid: string;
+            readonly printed_count: number;
+        };
+        CreditPart: {
+            readonly part: components["schemas"]["CreditNotePartEnum"];
+            readonly line_no: number | null;
+            readonly name: string;
+            /** Format: decimal */
+            readonly quantity: string;
+            /** Format: decimal */
+            readonly taxable: string;
+            /** Format: decimal */
+            readonly cgst: string;
+            /** Format: decimal */
+            readonly sgst: string;
+            /** Format: decimal */
+            readonly igst: string;
+            /** Format: decimal */
+            readonly cess: string;
+            /** Format: decimal */
+            readonly total: string;
+        };
+        CreditPreview: {
+            readonly parts: components["schemas"]["CreditPart"][];
+            /** Format: decimal */
+            readonly taxable_total: string;
+            /** Format: decimal */
+            readonly service_charge: string;
+            /** Format: decimal */
+            readonly cgst_total: string;
+            /** Format: decimal */
+            readonly sgst_total: string;
+            /** Format: decimal */
+            readonly igst_total: string;
+            /** Format: decimal */
+            readonly cess_total: string;
+            /** Format: decimal */
+            readonly tax_total: string;
+            /** Format: decimal */
+            readonly round_off: string;
+            /** Format: decimal */
+            readonly total: string;
+            /**
+             * Format: decimal
+             * @description Money that goes back to the guest
+             */
+            readonly refund_paid: string;
+            /**
+             * Format: decimal
+             * @description What was still refundable on the bill before this
+             */
+            readonly refundable: string;
+        };
+        CreditRequestRequest: {
+            mode: components["schemas"]["CreditNoteModeEnum"];
+            lines?: components["schemas"]["CreditLineInputRequest"][];
+            /** Format: decimal */
+            amount?: string | null;
+            /** @default  */
+            refund_method: components["schemas"]["PaymentMethodEnum"] | components["schemas"]["BlankEnum"];
+            /** @default  */
+            refund_reference: string;
+        };
+        Csrf: {
+            csrf_token: string;
+        };
+        CurrentSession: {
+            readonly session: components["schemas"]["CashierSession"] | null;
+        };
+        Dashboard: {
+            /** Format: date */
+            business_date: string;
+            /** Format: date-time */
+            generated_at: string;
+            sales: components["schemas"]["Sales"];
+            refunds: components["schemas"]["CountTotal"];
+            payments: components["schemas"]["Method"][];
+            /** Format: decimal */
+            collections: string;
+            orders: components["schemas"]["DashboardOrders"];
+            top_items: components["schemas"]["TopItem"][];
+            low_stock: number;
+            last_week: components["schemas"]["LastWeek"];
+        };
+        DashboardOrders: {
+            total: number;
+            by_status: components["schemas"]["StatusCount"][];
+            open: number;
+            open_from_earlier_days: number;
+        };
+        DayCloseRequestRequest: {
+            /** Format: uuid */
+            outlet: string;
+            /** Format: date */
+            business_date: string;
+            carry_over?: components["schemas"]["CarryOverRequest"][];
+            /** @default  */
+            note: string;
+        };
+        DayEnd: {
+            /** Format: date */
+            business_date: string;
+            outlet_name: string;
+            /** @description OPEN or CLOSED */
+            status: string;
+            /** @description The Z-report figures as they are now */
+            summary: {
+                [key: string]: unknown;
+            };
+            blockers: {
+                [key: string]: unknown;
+            } | null;
+            close: {
+                [key: string]: unknown;
+            } | null;
+            /** @description Figures that changed since the close */
+            changes: {
+                [key: string]: unknown;
+            }[];
+            duplicate?: boolean;
+        };
+        DayPrintRequestRequest: {
+            /** Format: uuid */
+            outlet: string;
+            /** Format: date */
+            business_date: string;
+        };
+        /**
+         * @description * `MASS` - Weight
+         *     * `VOLUME` - Volume
+         *     * `COUNT` - Count
+         *     * `PACK` - Pack (needs a conversion per ingredient)
+         * @enum {string}
+         */
+        DimensionEnum: "MASS" | "VOLUME" | "COUNT" | "PACK";
+        DiscountInputRequest: {
+            kind: components["schemas"]["DiscountKindEnum"];
+            /** Format: decimal */
+            value: string;
+            /** @default  */
+            reason: string;
+        };
+        /**
+         * @description * `PERCENT` - Percent
+         *     * `FLAT` - Flat amount
+         * @enum {string}
+         */
+        DiscountKindEnum: "PERCENT" | "FLAT";
         ErrorResponse: {
             error: {
                 /** @example invalid_transition */
@@ -18,6 +2784,2522 @@ export interface components {
                 request_id: string | null;
             };
         };
+        Floor: {
+            /** Format: uuid */
+            readonly outlet: string;
+            readonly areas: components["schemas"]["FloorArea"][];
+        };
+        FloorArea: {
+            /** Format: uuid */
+            readonly public_id: string | null;
+            readonly name: string;
+            readonly tables: components["schemas"]["FloorTable"][];
+        };
+        FloorOrder: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly order_no: number | null;
+            readonly status: string;
+            readonly is_on_hold: boolean;
+            readonly guests: number | null;
+            readonly subtotal: string;
+            /** Format: date-time */
+            readonly opened_at: string;
+        };
+        FloorTable: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly code: string;
+            readonly seats: number;
+            readonly state: components["schemas"]["StateEnum"];
+            readonly order: components["schemas"]["FloorOrder"] | null;
+        };
+        /**
+         * @description * `VEG` - Veg
+         *     * `NON_VEG` - Non-veg
+         *     * `EGG` - Egg
+         * @enum {string}
+         */
+        FoodTypeEnum: "VEG" | "NON_VEG" | "EGG";
+        GoLive: {
+            ready: boolean;
+            checks: components["schemas"]["GoLiveCheck"][];
+        };
+        GoLiveCheck: {
+            code: string;
+            label: string;
+            ok: boolean;
+            required: boolean;
+            detail: string;
+        };
+        ImportRequestRequest: {
+            /** Format: binary */
+            file: string;
+            /** @default false */
+            dry_run: boolean;
+        };
+        ImportResult: {
+            dry_run: boolean;
+            rows: number;
+            created: number;
+            updated: number;
+            unchanged: number;
+            categories_created: string[];
+            warnings: string[];
+        };
+        Ingredient: {
+            /** Format: uuid */
+            readonly public_id: string;
+            name: string;
+            category?: string;
+            readonly base_uom: string;
+            readonly purchase_uom: string | null;
+            is_active?: boolean;
+            version?: number;
+            readonly conversions: components["schemas"]["Conversion"][];
+            readonly levels: components["schemas"]["Level"][];
+        };
+        IngredientWriteRequest: {
+            name: string;
+            category?: string;
+            base_uom: string;
+            purchase_uom?: string | null;
+            conversions?: components["schemas"]["ConversionRequest"][];
+            is_active?: boolean;
+        };
+        Invoice: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly invoice_no: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly order: string;
+            readonly order_no: number | null;
+            readonly order_type: string;
+            readonly table_code: string;
+            readonly customer_name: string;
+            /** Format: date */
+            readonly business_date: string;
+            /** Format: date-time */
+            readonly issued_at: string;
+            readonly bill_type: components["schemas"]["BillTypeEnum"];
+            readonly status: components["schemas"]["InvoiceStatusEnum"];
+            readonly is_complimentary: boolean;
+            /** Format: decimal */
+            readonly grand_total: string;
+            /** Format: decimal */
+            readonly amount_paid: string;
+            /** Format: decimal */
+            readonly amount_credited: string;
+            /** Format: decimal */
+            readonly amount_refunded: string;
+            /** Format: decimal */
+            readonly amount_due: string;
+            readonly printed_count: number;
+            readonly cashier_name: string;
+            readonly fy: string;
+            readonly seller: components["schemas"]["Seller"];
+            readonly outlet_name: string;
+            readonly guests: number | null;
+            readonly customer_phone: string;
+            readonly delivery_address: string;
+            readonly prices_include_tax: boolean;
+            readonly place_of_supply: string;
+            readonly inter_state: boolean;
+            readonly rounding: string;
+            readonly discount_kind: components["schemas"]["DiscountKindEnum"];
+            /** Format: decimal */
+            readonly discount_value: string;
+            readonly discount_reason: string;
+            /** Format: decimal */
+            readonly subtotal: string;
+            /** Format: decimal */
+            readonly line_discount_total: string;
+            /** Format: decimal */
+            readonly order_discount_total: string;
+            /** Format: decimal */
+            readonly discount_total: string;
+            /** Format: decimal */
+            readonly taxable_total: string;
+            /** Format: decimal */
+            readonly service_charge_pct: string;
+            /** Format: decimal */
+            readonly service_charge: string;
+            /** Format: decimal */
+            readonly service_charge_tax: string;
+            /** Format: decimal */
+            readonly cgst_total: string;
+            /** Format: decimal */
+            readonly sgst_total: string;
+            /** Format: decimal */
+            readonly igst_total: string;
+            /** Format: decimal */
+            readonly cess_total: string;
+            /** Format: decimal */
+            readonly tax_total: string;
+            /** Format: decimal */
+            readonly total_before_round: string;
+            /** Format: decimal */
+            readonly round_off: string;
+            readonly comp_reason: string;
+            readonly void_reason: string;
+            /** Format: date-time */
+            readonly voided_at: string | null;
+            readonly footer_text: string;
+            readonly lines: components["schemas"]["InvoiceLine"][];
+            readonly taxes: components["schemas"]["TaxRow"][];
+            readonly payments: components["schemas"]["Payment"][];
+            readonly credit_notes: components["schemas"]["CreditNoteSummary"][];
+        };
+        InvoiceLine: {
+            readonly line_no: number;
+            /** Format: uuid */
+            readonly order_item: string;
+            readonly name: string;
+            readonly variant_name: string;
+            readonly modifiers: components["schemas"]["ModifierChoice"][];
+            readonly food_type: string;
+            readonly hsn_sac: string;
+            readonly tax_category_name: string;
+            /** Format: decimal */
+            readonly quantity: string;
+            /** Format: decimal */
+            readonly unit_price: string;
+            /** Format: decimal */
+            readonly gross: string;
+            /** Format: decimal */
+            readonly line_discount: string;
+            /** Format: decimal */
+            readonly order_discount: string;
+            /** Format: decimal */
+            readonly taxable: string;
+            /** Format: decimal */
+            readonly cgst_rate: string;
+            /** Format: decimal */
+            readonly cgst: string;
+            /** Format: decimal */
+            readonly sgst_rate: string;
+            /** Format: decimal */
+            readonly sgst: string;
+            /** Format: decimal */
+            readonly igst_rate: string;
+            /** Format: decimal */
+            readonly igst: string;
+            /** Format: decimal */
+            readonly cess_rate: string;
+            /** Format: decimal */
+            readonly cess: string;
+            /** Format: decimal */
+            readonly tax: string;
+            /** Format: decimal */
+            readonly total: string;
+        };
+        InvoicePrint: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly invoice_no: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly order: string;
+            readonly order_no: number | null;
+            readonly order_type: string;
+            readonly table_code: string;
+            readonly customer_name: string;
+            /** Format: date */
+            readonly business_date: string;
+            /** Format: date-time */
+            readonly issued_at: string;
+            readonly bill_type: components["schemas"]["BillTypeEnum"];
+            readonly status: components["schemas"]["InvoiceStatusEnum"];
+            readonly is_complimentary: boolean;
+            /** Format: decimal */
+            readonly grand_total: string;
+            /** Format: decimal */
+            readonly amount_paid: string;
+            /** Format: decimal */
+            readonly amount_credited: string;
+            /** Format: decimal */
+            readonly amount_refunded: string;
+            /** Format: decimal */
+            readonly amount_due: string;
+            readonly printed_count: number;
+            readonly cashier_name: string;
+            readonly fy: string;
+            readonly seller: components["schemas"]["Seller"];
+            readonly outlet_name: string;
+            readonly guests: number | null;
+            readonly customer_phone: string;
+            readonly delivery_address: string;
+            readonly prices_include_tax: boolean;
+            readonly place_of_supply: string;
+            readonly inter_state: boolean;
+            readonly rounding: string;
+            readonly discount_kind: components["schemas"]["DiscountKindEnum"];
+            /** Format: decimal */
+            readonly discount_value: string;
+            readonly discount_reason: string;
+            /** Format: decimal */
+            readonly subtotal: string;
+            /** Format: decimal */
+            readonly line_discount_total: string;
+            /** Format: decimal */
+            readonly order_discount_total: string;
+            /** Format: decimal */
+            readonly discount_total: string;
+            /** Format: decimal */
+            readonly taxable_total: string;
+            /** Format: decimal */
+            readonly service_charge_pct: string;
+            /** Format: decimal */
+            readonly service_charge: string;
+            /** Format: decimal */
+            readonly service_charge_tax: string;
+            /** Format: decimal */
+            readonly cgst_total: string;
+            /** Format: decimal */
+            readonly sgst_total: string;
+            /** Format: decimal */
+            readonly igst_total: string;
+            /** Format: decimal */
+            readonly cess_total: string;
+            /** Format: decimal */
+            readonly tax_total: string;
+            /** Format: decimal */
+            readonly total_before_round: string;
+            /** Format: decimal */
+            readonly round_off: string;
+            readonly comp_reason: string;
+            readonly void_reason: string;
+            /** Format: date-time */
+            readonly voided_at: string | null;
+            readonly footer_text: string;
+            readonly lines: components["schemas"]["InvoiceLine"][];
+            readonly taxes: components["schemas"]["TaxRow"][];
+            readonly payments: components["schemas"]["Payment"][];
+            readonly credit_notes: components["schemas"]["CreditNoteSummary"][];
+            /** @description True from the second print on: print DUPLICATE at the top */
+            readonly duplicate: boolean;
+        };
+        InvoiceSeries: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            readonly kind: components["schemas"]["InvoiceSeriesKindEnum"];
+            readonly fy: string;
+            readonly prefix: string;
+            readonly next_number: number;
+            readonly next_document_number: string;
+            readonly prefix_locked: boolean;
+            readonly version: number;
+        };
+        /**
+         * @description * `INVOICE` - Invoice
+         *     * `CREDIT_NOTE` - Credit note
+         * @enum {string}
+         */
+        InvoiceSeriesKindEnum: "INVOICE" | "CREDIT_NOTE";
+        /**
+         * @description * `ISSUED` - Issued
+         *     * `PARTIALLY_PAID` - Partly paid
+         *     * `PAID` - Paid
+         *     * `VOIDED` - Voided
+         * @enum {string}
+         */
+        InvoiceStatusEnum: "ISSUED" | "PARTIALLY_PAID" | "PAID" | "VOIDED";
+        InvoiceSummary: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly invoice_no: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly order: string;
+            readonly order_no: number | null;
+            readonly order_type: string;
+            readonly table_code: string;
+            readonly customer_name: string;
+            /** Format: date */
+            readonly business_date: string;
+            /** Format: date-time */
+            readonly issued_at: string;
+            readonly bill_type: components["schemas"]["BillTypeEnum"];
+            readonly status: components["schemas"]["InvoiceStatusEnum"];
+            readonly is_complimentary: boolean;
+            /** Format: decimal */
+            readonly grand_total: string;
+            /** Format: decimal */
+            readonly amount_paid: string;
+            /** Format: decimal */
+            readonly amount_credited: string;
+            /** Format: decimal */
+            readonly amount_refunded: string;
+            /** Format: decimal */
+            readonly amount_due: string;
+            readonly printed_count: number;
+            readonly cashier_name: string;
+        };
+        IssueRequest: {
+            discount?: components["schemas"]["DiscountInputRequest"] | null;
+            /** @default false */
+            remove_service_charge: boolean;
+            /** Format: uuid */
+            device_id?: string | null;
+            approval?: components["schemas"]["ApprovalRequest"];
+            /**
+             * @description Set to issue a complimentary bill (§10.8): 100% off, total 0.00, paid at once. Needs billing.complimentary, or the .request permission and a manager's PIN in ``approval``. ``discount`` is then ignored.
+             * @default
+             */
+            complimentary_reason: string;
+        };
+        Item: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly category: string;
+            readonly category_name: string;
+            readonly name: string;
+            readonly short_code: string;
+            readonly description: string;
+            readonly food_type: components["schemas"]["FoodTypeEnum"];
+            /** Format: decimal */
+            readonly base_price: string;
+            /** Format: uuid */
+            readonly tax_category: string;
+            readonly tax_category_name: string;
+            readonly hsn_sac: string;
+            /** Format: uri */
+            readonly image_url: string;
+            readonly is_active: boolean;
+            readonly sort_order: number;
+            readonly allow_fractional_qty: boolean;
+            readonly variants: components["schemas"]["Variant"][];
+            readonly modifier_group_ids: string[];
+            readonly outlets: components["schemas"]["OutletItem"][];
+            readonly version: number;
+        };
+        ItemCancelRequest: {
+            /** Format: decimal */
+            quantity?: string;
+            /** @default  */
+            reason: string;
+            /** @default false */
+            food_made: boolean;
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        ItemsEditRequest: {
+            version?: number | null;
+            add?: components["schemas"]["LineAddRequest"][];
+            update?: components["schemas"]["LineUpdateRequest"][];
+            remove?: string[];
+        };
+        LastWeek: {
+            /** Format: date */
+            business_date: string;
+            /** Format: decimal */
+            net: string;
+            /** Format: decimal */
+            total_billed: string;
+            invoices: number;
+        };
+        Level: {
+            /** Format: uuid */
+            readonly outlet: string;
+            readonly outlet_name: string;
+            /** Format: decimal */
+            readonly reorder_level: string;
+            /** Format: decimal */
+            readonly critical_level: string;
+        };
+        LevelsInputRequest: {
+            /** Format: uuid */
+            outlet: string;
+            /** Format: decimal */
+            reorder_level: string;
+            /** Format: decimal */
+            critical_level: string;
+        };
+        LineAddRequest: {
+            /** Format: uuid */
+            menu_item: string;
+            /** Format: uuid */
+            variant?: string | null;
+            modifiers?: string[];
+            /**
+             * Format: decimal
+             * @default 1.000
+             */
+            quantity: string;
+            /** @default  */
+            notes: string;
+        };
+        LineUpdateRequest: {
+            /** Format: uuid */
+            id: string;
+            /** Format: decimal */
+            quantity?: string;
+            notes?: string;
+        };
+        LoginRequest: {
+            email: string;
+            password: string;
+        };
+        /**
+         * @description Who is logged in, and what they may do here. The frontend uses ``permissions`` to
+         *     hide what the user can't do; the API checks again on every request regardless.
+         */
+        Me: {
+            user: components["schemas"]["User"];
+            /** @description OWNER, ADMIN, ..., or PLATFORM_SUPERADMIN */
+            role: string;
+            role_name: string;
+            permissions: string[];
+            all_outlets: boolean;
+            outlets: components["schemas"]["OutletRef"][];
+            has_pin: boolean;
+        };
+        Member: {
+            /** Format: uuid */
+            public_id: string;
+            user: components["schemas"]["MemberUser"];
+            role: string;
+            role_name: string;
+            status: string;
+            all_outlets: boolean;
+            outlets: components["schemas"]["MemberOutlet"][];
+            /** Format: date-time */
+            joined_at: string | null;
+        };
+        MemberOutlet: {
+            /** Format: uuid */
+            public_id: string;
+            code: string;
+            name: string;
+        };
+        MemberOutletRequest: {
+            /** Format: uuid */
+            public_id: string;
+            code: string;
+            name: string;
+        };
+        MemberRequest: {
+            /** Format: uuid */
+            public_id: string;
+            user: components["schemas"]["MemberUserRequest"];
+            role: string;
+            role_name: string;
+            status: string;
+            all_outlets: boolean;
+            outlets: components["schemas"]["MemberOutletRequest"][];
+            /** Format: date-time */
+            joined_at: string | null;
+        };
+        MemberUser: {
+            /** Format: uuid */
+            public_id: string;
+            /** Format: email */
+            email: string;
+            full_name: string;
+        };
+        MemberUserRequest: {
+            /** Format: uuid */
+            public_id: string;
+            /** Format: email */
+            email: string;
+            full_name: string;
+        };
+        Method: {
+            method: string;
+            /** Format: decimal */
+            received: string;
+            /** Format: decimal */
+            refunded: string;
+            /** Format: decimal */
+            net: string;
+        };
+        MethodTotal: {
+            readonly method: components["schemas"]["PaymentMethodEnum"];
+            /** Format: decimal */
+            readonly payments: string;
+            /** Format: decimal */
+            readonly refunds: string;
+            /** Format: decimal */
+            readonly net: string;
+        };
+        ModifierChoice: {
+            readonly id: string;
+            readonly group: string;
+            readonly name: string;
+            readonly delta: string;
+        };
+        ModifierGroup: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly name: string;
+            readonly min_select: number;
+            readonly max_select: number;
+            readonly is_active: boolean;
+            readonly sort_order: number;
+            readonly options: components["schemas"]["Option"][];
+            readonly version: number;
+        };
+        ModifierLine: {
+            /** Format: uuid */
+            ingredient: string;
+            readonly ingredient_name: string;
+            /** Format: decimal */
+            quantity: string;
+            uom: string;
+        };
+        ModifierLineRequest: {
+            /** Format: uuid */
+            ingredient: string;
+            /** Format: decimal */
+            quantity: string;
+            uom: string;
+        };
+        ModifierRecipe: {
+            /** Format: uuid */
+            readonly option: string;
+            readonly option_name: string;
+            readonly group_name: string;
+            readonly lines: components["schemas"]["ModifierLine"][];
+        };
+        ModifierRecipeInputRequest: {
+            lines: components["schemas"]["ModifierLineRequest"][];
+        };
+        MoveTableRequest: {
+            /** Format: uuid */
+            table: string;
+        };
+        Movement: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly ingredient: string;
+            readonly ingredient_name: string;
+            readonly base_uom: string;
+            movement_type: components["schemas"]["MovementTypeEnum"];
+            /** Format: decimal */
+            quantity: string;
+            /** Format: decimal */
+            unit_cost?: string;
+            /** Format: decimal */
+            value?: string;
+            /** Format: decimal */
+            balance_after: string;
+            /** Format: decimal */
+            avg_cost_after?: string;
+            reference_type: string;
+            reference_id?: string;
+            reason?: string;
+            note?: string;
+            readonly actor_name: string;
+            /** Format: date */
+            business_date: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        MovementRequest: {
+            kind: components["schemas"]["CashMovementKindEnum"];
+            /** Format: decimal */
+            amount: string;
+            reason: string;
+        };
+        /**
+         * @description * `OPENING` - Opening stock
+         *     * `PURCHASE_RECEIPT` - Goods received
+         *     * `SALE_CONSUMPTION` - Used in sales
+         *     * `CONSUMPTION_REVERSAL` - Returned from a cancelled sale
+         *     * `WASTAGE` - Wastage
+         *     * `ADJUSTMENT_IN` - Adjustment in
+         *     * `ADJUSTMENT_OUT` - Adjustment out
+         * @enum {string}
+         */
+        MovementTypeEnum: "OPENING" | "PURCHASE_RECEIPT" | "SALE_CONSUMPTION" | "CONSUMPTION_REVERSAL" | "WASTAGE" | "ADJUSTMENT_IN" | "ADJUSTMENT_OUT";
+        /**
+         * @description * `ALLOW` - Allow
+         *     * `ALLOW_WITH_ALERT` - Allow and alert
+         *     * `BLOCK` - Block the sale
+         * @enum {string}
+         */
+        NegativeStockPolicyEnum: "ALLOW" | "ALLOW_WITH_ALERT" | "BLOCK";
+        OpenSessionRequest: {
+            /** Format: uuid */
+            outlet: string;
+            /** Format: decimal */
+            opening_cash: string;
+            /** Format: uuid */
+            device_id?: string | null;
+        };
+        OpeningInputRequest: {
+            /** Format: uuid */
+            outlet: string;
+            lines: components["schemas"]["StockLineRequest"][];
+            /** @default  */
+            note: string;
+        };
+        OpeningResult: {
+            readonly movements: components["schemas"]["Movement"][];
+            readonly warnings: string[];
+        };
+        Option: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly name: string;
+            /** Format: decimal */
+            readonly price_delta: string;
+            readonly sort_order: number;
+        };
+        OptionInputRequest: {
+            /** Format: uuid */
+            public_id?: string | null;
+            name: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            price_delta: string;
+        };
+        Order: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: date */
+            readonly business_date: string;
+            readonly order_no: number | null;
+            readonly order_type: components["schemas"]["OrderTypeEnum"];
+            readonly order_source: components["schemas"]["OrderSourceEnum"];
+            /** Format: uuid */
+            readonly table: string | null;
+            readonly table_code: string | null;
+            readonly guests: number | null;
+            readonly customer_name: string;
+            readonly customer_phone: string;
+            readonly delivery_address: string;
+            readonly notes: string;
+            readonly status: components["schemas"]["OrderStatusEnum"];
+            readonly is_on_hold: boolean;
+            readonly cancel_reason: string;
+            readonly created_by_name: string;
+            readonly subtotal: string;
+            readonly item_count: number;
+            readonly invoice: components["schemas"]["OrderInvoice"] | null;
+            /** Format: date-time */
+            readonly placed_at: string | null;
+            /** Format: date-time */
+            readonly accepted_at: string | null;
+            /** Format: date-time */
+            readonly preparing_at: string | null;
+            /** Format: date-time */
+            readonly ready_at: string | null;
+            /** Format: date-time */
+            readonly served_at: string | null;
+            /** Format: date-time */
+            readonly closed_at: string | null;
+            /** Format: date-time */
+            readonly cancelled_at: string | null;
+            /** Format: date-time */
+            readonly voided_at: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly version: number;
+            readonly items: components["schemas"]["OrderItem"][];
+            readonly tickets: components["schemas"]["TicketSummary"][];
+        };
+        OrderCreateRequest: {
+            /**
+             * Format: uuid
+             * @description Made by the POS, so a retried create can't duplicate
+             */
+            public_id?: string;
+            /** Format: uuid */
+            outlet: string;
+            order_type: components["schemas"]["OrderTypeEnum"];
+            order_source?: components["schemas"]["OrderSourceEnum"];
+            /** Format: uuid */
+            table?: string | null;
+            guests?: number | null;
+            customer_name?: string;
+            customer_phone?: string;
+            delivery_address?: string;
+            notes?: string;
+            /** Format: uuid */
+            device_id?: string | null;
+        };
+        /** @description The order's live bill, if any (the full invoice is at /invoices/{id}/). */
+        OrderInvoice: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly invoice_no: string;
+            readonly status: components["schemas"]["InvoiceStatusEnum"];
+            /** Format: decimal */
+            readonly grand_total: string;
+            /** Format: decimal */
+            readonly amount_due: string;
+        };
+        OrderItem: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly menu_item: string;
+            /** Format: uuid */
+            readonly variant: string | null;
+            readonly name: string;
+            readonly short_code: string;
+            readonly variant_name: string;
+            readonly food_type: string;
+            readonly modifiers: components["schemas"]["ModifierChoice"][];
+            /** Format: decimal */
+            readonly unit_price: string;
+            /** Format: decimal */
+            readonly quantity: string;
+            readonly amount: string;
+            readonly notes: string;
+            /** Format: uuid */
+            readonly station: string;
+            readonly station_name: string;
+            readonly status: components["schemas"]["OrderItemStatusEnum"];
+            readonly sent: boolean;
+            readonly kot_no: number | null;
+            readonly cancel_reason: string;
+            readonly food_made: boolean | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `ACTIVE` - Active
+         *     * `CANCELLED` - Cancelled
+         * @enum {string}
+         */
+        OrderItemStatusEnum: "ACTIVE" | "CANCELLED";
+        /**
+         * @description * `POS` - POS
+         *     * `WAITER_APP` - Waiter app
+         *     * `QR` - QR
+         *     * `ZOMATO` - Zomato
+         *     * `SWIGGY` - Swiggy
+         *     * `OTHER` - Other
+         * @enum {string}
+         */
+        OrderSourceEnum: "POS" | "WAITER_APP" | "QR" | "ZOMATO" | "SWIGGY" | "OTHER";
+        /**
+         * @description * `DRAFT` - Draft
+         *     * `PLACED` - Placed
+         *     * `ACCEPTED` - Accepted
+         *     * `PREPARING` - Preparing
+         *     * `READY` - Ready
+         *     * `SERVED` - Served
+         *     * `CLOSED` - Closed
+         *     * `CANCELLED` - Cancelled
+         *     * `VOIDED` - Voided
+         * @enum {string}
+         */
+        OrderStatusEnum: "DRAFT" | "PLACED" | "ACCEPTED" | "PREPARING" | "READY" | "SERVED" | "CLOSED" | "CANCELLED" | "VOIDED";
+        OrderSummary: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: date */
+            readonly business_date: string;
+            readonly order_no: number | null;
+            readonly order_type: components["schemas"]["OrderTypeEnum"];
+            readonly order_source: components["schemas"]["OrderSourceEnum"];
+            /** Format: uuid */
+            readonly table: string | null;
+            readonly table_code: string | null;
+            readonly guests: number | null;
+            readonly customer_name: string;
+            readonly customer_phone: string;
+            readonly delivery_address: string;
+            readonly notes: string;
+            readonly status: components["schemas"]["OrderStatusEnum"];
+            readonly is_on_hold: boolean;
+            readonly cancel_reason: string;
+            readonly created_by_name: string;
+            readonly subtotal: string;
+            readonly item_count: number;
+            readonly invoice: components["schemas"]["OrderInvoice"] | null;
+            /** Format: date-time */
+            readonly placed_at: string | null;
+            /** Format: date-time */
+            readonly accepted_at: string | null;
+            /** Format: date-time */
+            readonly preparing_at: string | null;
+            /** Format: date-time */
+            readonly ready_at: string | null;
+            /** Format: date-time */
+            readonly served_at: string | null;
+            /** Format: date-time */
+            readonly closed_at: string | null;
+            /** Format: date-time */
+            readonly cancelled_at: string | null;
+            /** Format: date-time */
+            readonly voided_at: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly version: number;
+        };
+        /**
+         * @description * `DINE_IN` - Dine-in
+         *     * `TAKEAWAY` - Takeaway
+         *     * `DELIVERY` - Delivery
+         * @enum {string}
+         */
+        OrderTypeEnum: "DINE_IN" | "TAKEAWAY" | "DELIVERY";
+        Outlet: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly code: string;
+            readonly name: string;
+            readonly address: string;
+            readonly city: string;
+            readonly state_code: string;
+            readonly pincode: string;
+            readonly gstin: string;
+            readonly phone: string;
+            readonly timezone: string;
+            /** Format: time */
+            readonly business_day_cutoff: string;
+            readonly opening_hours: unknown;
+            readonly is_active: boolean;
+            readonly version: number;
+        };
+        OutletItem: {
+            /** Format: uuid */
+            outlet: string;
+            outlet_name: string;
+            is_available: boolean;
+            /** Format: decimal */
+            price_override: string | null;
+            /**
+             * Format: uuid
+             * @description Empty = the default station
+             */
+            station: string | null;
+        };
+        OutletRef: {
+            /** Format: uuid */
+            public_id: string;
+            code: string;
+            name: string;
+        };
+        OutletSettings: {
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly service_charge_tax_category: string | null;
+            payment_methods: string[];
+            readonly rounding: components["schemas"]["RoundingEnum"];
+            readonly service_charge_enabled: boolean;
+            /** Format: decimal */
+            readonly service_charge_pct: string;
+            readonly service_charge_removable: boolean;
+            readonly invoice_footer_text: string;
+            /** Format: decimal */
+            readonly cashier_discount_limit_pct: string;
+            /** Format: decimal */
+            readonly manager_discount_limit_pct: string;
+            readonly cashier_cancel_window_min: number;
+            /** Format: decimal */
+            readonly wastage_approval_value: string;
+            /** Format: decimal */
+            readonly adjustment_approval_value: string;
+            /** Format: decimal */
+            readonly cash_variance_approval: string;
+            readonly consumption_trigger: components["schemas"]["ConsumptionTriggerEnum"];
+            readonly negative_stock_policy: components["schemas"]["NegativeStockPolicyEnum"];
+            /** Format: time */
+            readonly low_stock_digest_time: string;
+            readonly kot_age_amber_min: number;
+            readonly kot_age_red_min: number;
+            readonly kitchen_display_enabled: boolean;
+            readonly auto_print_kot: boolean;
+            readonly auto_print_bill: boolean;
+            readonly version: number;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        OutletUpdateResult: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly code: string;
+            readonly name: string;
+            readonly address: string;
+            readonly city: string;
+            readonly state_code: string;
+            readonly pincode: string;
+            readonly gstin: string;
+            readonly phone: string;
+            readonly timezone: string;
+            /** Format: time */
+            readonly business_day_cutoff: string;
+            readonly opening_hours: unknown;
+            readonly is_active: boolean;
+            readonly version: number;
+            readonly warnings: string[];
+        };
+        PaginatedAdjustmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Adjustment"][];
+        };
+        PaginatedApproverList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Approver"][];
+        };
+        PaginatedAreaList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Area"][];
+        };
+        PaginatedAuditEventList: {
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cD00ODY%3D"
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+             */
+            previous?: string | null;
+            results: components["schemas"]["AuditEvent"][];
+        };
+        PaginatedCashierSessionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["CashierSession"][];
+        };
+        PaginatedCategoryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Category"][];
+        };
+        PaginatedCountSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["CountSummary"][];
+        };
+        PaginatedCreditNoteSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["CreditNoteSummary"][];
+        };
+        PaginatedIngredientList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Ingredient"][];
+        };
+        PaginatedInvoiceSeriesList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["InvoiceSeries"][];
+        };
+        PaginatedInvoiceSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["InvoiceSummary"][];
+        };
+        PaginatedItemList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Item"][];
+        };
+        PaginatedMemberList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Member"][];
+        };
+        PaginatedModifierGroupList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["ModifierGroup"][];
+        };
+        PaginatedModifierRecipeList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["ModifierRecipe"][];
+        };
+        PaginatedMovementList: {
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cD00ODY%3D"
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+             */
+            previous?: string | null;
+            results: components["schemas"]["Movement"][];
+        };
+        PaginatedOrderSummaryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["OrderSummary"][];
+        };
+        PaginatedOutletList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Outlet"][];
+        };
+        PaginatedReceiptList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Receipt"][];
+        };
+        PaginatedRecipeList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Recipe"][];
+        };
+        PaginatedStationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Station"][];
+        };
+        PaginatedStockRowList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["StockRow"][];
+        };
+        PaginatedTableList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Table"][];
+        };
+        PaginatedTaxCategoryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["TaxCategory"][];
+        };
+        PaginatedTaxConfigurationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["TaxConfiguration"][];
+        };
+        PaginatedTicketList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Ticket"][];
+        };
+        PaginatedUnitList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Unit"][];
+        };
+        PaginatedWastageList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Wastage"][];
+        };
+        PasswordChangeRequest: {
+            current_password: string;
+            new_password: string;
+        };
+        PasswordResetConfirmRequest: {
+            uid: string;
+            token: string;
+            new_password: string;
+        };
+        PasswordResetRequestRequest: {
+            email: string;
+        };
+        PatchedAreaUpdateRequest: {
+            name?: string;
+            sort_order?: number;
+            is_active?: boolean;
+            version?: number;
+        };
+        PatchedAvailabilityRequest: {
+            /** Format: uuid */
+            outlet?: string;
+            is_available?: boolean;
+        };
+        PatchedCategoryUpdateRequest: {
+            name?: string;
+            sort_order?: number;
+            is_active?: boolean;
+            version?: number;
+        };
+        PatchedIngredientPatchRequest: {
+            name?: string;
+            category?: string;
+            base_uom?: string;
+            purchase_uom?: string | null;
+            conversions?: components["schemas"]["ConversionRequest"][];
+            is_active?: boolean;
+            version?: number;
+        };
+        PatchedInvoiceSeriesUpdateRequest: {
+            prefix?: string;
+            version?: number;
+        };
+        PatchedItemUpdateRequest: {
+            /** Format: uuid */
+            category?: string;
+            name?: string;
+            short_code?: string;
+            description?: string;
+            food_type?: components["schemas"]["FoodTypeEnum"];
+            /** Format: decimal */
+            base_price?: string;
+            /** Format: uuid */
+            tax_category?: string;
+            hsn_sac?: string;
+            image_url?: string;
+            is_active?: boolean;
+            sort_order?: number;
+            allow_fractional_qty?: boolean;
+            variants?: components["schemas"]["VariantInputRequest"][];
+            modifier_group_ids?: string[];
+            version?: number;
+        };
+        PatchedMemberUpdateRequest: {
+            role?: components["schemas"]["RoleEnum"];
+            outlet_ids?: string[];
+        };
+        PatchedModifierGroupUpdateRequest: {
+            name?: string;
+            min_select?: number;
+            max_select?: number;
+            sort_order?: number;
+            is_active?: boolean;
+            options?: components["schemas"]["OptionInputRequest"][];
+            version?: number;
+        };
+        PatchedOrderUpdateRequest: {
+            version?: number;
+            order_type?: components["schemas"]["OrderTypeEnum"];
+            guests?: number | null;
+            customer_name?: string;
+            customer_phone?: string;
+            delivery_address?: string;
+            notes?: string;
+        };
+        PatchedOutletItemUpdateRequest: {
+            /** Format: decimal */
+            price_override?: string | null;
+            /** Format: uuid */
+            station?: string | null;
+        };
+        PatchedOutletSettingsUpdateRequest: {
+            /** Format: uuid */
+            service_charge_tax_category?: string | null;
+            payment_methods?: string[];
+            version?: number;
+            rounding?: components["schemas"]["RoundingEnum"];
+            service_charge_enabled?: boolean;
+            /** Format: decimal */
+            service_charge_pct?: string;
+            service_charge_removable?: boolean;
+            invoice_footer_text?: string;
+            /** Format: decimal */
+            cashier_discount_limit_pct?: string;
+            /** Format: decimal */
+            manager_discount_limit_pct?: string;
+            cashier_cancel_window_min?: number;
+            /** Format: decimal */
+            wastage_approval_value?: string;
+            /** Format: decimal */
+            adjustment_approval_value?: string;
+            /** Format: decimal */
+            cash_variance_approval?: string;
+            consumption_trigger?: components["schemas"]["ConsumptionTriggerEnum"];
+            negative_stock_policy?: components["schemas"]["NegativeStockPolicyEnum"];
+            /** Format: time */
+            low_stock_digest_time?: string;
+            kot_age_amber_min?: number;
+            kot_age_red_min?: number;
+            kitchen_display_enabled?: boolean;
+            auto_print_kot?: boolean;
+            auto_print_bill?: boolean;
+        };
+        PatchedOutletUpdateRequest: {
+            code?: string;
+            name?: string;
+            address?: string;
+            city?: string;
+            state_code?: components["schemas"]["StateCodeEnum"] | components["schemas"]["BlankEnum"];
+            pincode?: string;
+            gstin?: string;
+            phone?: string;
+            timezone?: string;
+            /** Format: time */
+            business_day_cutoff?: string;
+            opening_hours?: {
+                [key: string]: unknown;
+            };
+            is_active?: boolean;
+            version?: number;
+        };
+        PatchedProfileUpdateRequest: {
+            legal_name?: string;
+            brand_name?: string;
+            logo_url?: string;
+            brand_color?: string;
+            gstin?: string;
+            state_code?: components["schemas"]["StateCodeEnum"] | components["schemas"]["BlankEnum"];
+            address?: string;
+            city?: string;
+            pincode?: string;
+            fssai_no?: string;
+            phone?: string;
+            email?: string;
+            timezone?: string;
+            version?: number;
+        };
+        PatchedRecipePatchRequest: {
+            version?: number;
+            /** Format: decimal */
+            yield_qty?: string;
+            notes?: string;
+            is_active?: boolean;
+            lines?: components["schemas"]["RecipeLineRequest"][];
+        };
+        PatchedStationUpdateRequest: {
+            name?: string;
+            is_default?: boolean;
+            sort_order?: number;
+            is_active?: boolean;
+            version?: number;
+        };
+        PatchedTableUpdateRequest: {
+            code?: string;
+            /** Format: uuid */
+            area?: string | null;
+            seats?: number;
+            sort_order?: number;
+            is_active?: boolean;
+            version?: number;
+        };
+        PatchedTaxCategoryUpdateRequest: {
+            name?: string;
+            hsn_sac?: string;
+            description?: string;
+            is_active?: boolean;
+            version?: number;
+        };
+        PatchedTaxConfigurationUpdateRequest: {
+            registration_type?: components["schemas"]["RegistrationTypeEnum"];
+            prices_include_tax?: boolean;
+            /** Format: date */
+            effective_from?: string;
+            /** Format: date */
+            effective_to?: string | null;
+        };
+        PatchedTaxRateUpdateRequest: {
+            /** Format: decimal */
+            cgst?: string;
+            /** Format: decimal */
+            sgst?: string;
+            /** Format: decimal */
+            igst?: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            cess: string;
+            /** Format: date */
+            effective_from?: string;
+            /** Format: date */
+            effective_to?: string | null;
+        };
+        Payment: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly method: components["schemas"]["PaymentMethodEnum"];
+            /** Format: decimal */
+            readonly amount: string;
+            /** Format: decimal */
+            readonly tendered: string | null;
+            /** Format: decimal */
+            readonly change: string;
+            readonly reference: string;
+            readonly note: string;
+            readonly status: components["schemas"]["PaymentStatusEnum"];
+            /** Format: date */
+            readonly business_date: string;
+            /** Format: date-time */
+            readonly received_at: string;
+            readonly reverse_reason: string;
+            /** Format: date-time */
+            readonly reversed_at: string | null;
+        };
+        /**
+         * @description * `CASH` - Cash
+         *     * `UPI` - UPI
+         *     * `CARD` - Card
+         *     * `OTHER` - Other
+         * @enum {string}
+         */
+        PaymentMethodEnum: "CASH" | "UPI" | "CARD" | "OTHER";
+        PaymentRequestRequest: {
+            payments: components["schemas"]["TenderRequest"][];
+            /** Format: uuid */
+            device_id?: string | null;
+        };
+        PaymentResult: {
+            readonly invoice: components["schemas"]["Invoice"];
+            readonly payments: components["schemas"]["Payment"][];
+            /**
+             * Format: decimal
+             * @description Cash to give back
+             */
+            readonly change: string;
+        };
+        /**
+         * @description * `COMPLETED` - Completed
+         *     * `REVERSED` - Reversed
+         * @enum {string}
+         */
+        PaymentStatusEnum: "COMPLETED" | "REVERSED";
+        PinSetRequest: {
+            current_password: string;
+            pin: string;
+        };
+        PosCategory: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            items: components["schemas"]["PosItem"][];
+        };
+        PosItem: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            short_code: string;
+            food_type: components["schemas"]["FoodTypeEnum"];
+            /** @description This outlet's price (items without variants) */
+            price: string;
+            is_available: boolean;
+            /** Format: uuid */
+            station: string | null;
+            /** Format: uuid */
+            tax_category: string;
+            hsn_sac: string;
+            allow_fractional_qty: boolean;
+            variants: components["schemas"]["PosVariant"][];
+            modifier_groups: string[];
+        };
+        PosMenu: {
+            /** Format: uuid */
+            outlet: string;
+            revision: number;
+            /** Format: date */
+            business_date: string;
+            /** Format: date-time */
+            generated_at: string;
+            registration_type: string;
+            prices_include_tax: boolean;
+            stations: components["schemas"]["PosStation"][];
+            tax_categories: components["schemas"]["PosTaxCategory"][];
+            modifier_groups: components["schemas"]["PosModifierGroup"][];
+            categories: components["schemas"]["PosCategory"][];
+        };
+        PosModifierGroup: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            min_select: number;
+            max_select: number;
+            options: components["schemas"]["PosOption"][];
+        };
+        PosOption: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            price_delta: string;
+        };
+        PosStation: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            is_default: boolean;
+        };
+        PosTaxCategory: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            cgst: string;
+            sgst: string;
+            igst: string;
+            cess: string;
+        };
+        PosVariant: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            price: string;
+            is_default: boolean;
+        };
+        Preview: {
+            /** Format: decimal */
+            readonly base_quantity: string;
+            readonly base_uom: string;
+            /** Format: decimal */
+            readonly on_hand: string;
+            /** Format: decimal */
+            readonly avg_cost: string;
+            /** Format: decimal */
+            readonly value: string;
+            /** Format: decimal */
+            readonly limit: string;
+            readonly needs_approval: boolean;
+        };
+        /**
+         * @description * `WASTAGE` - WASTAGE
+         *     * `ADJUSTMENT` - ADJUSTMENT
+         * @enum {string}
+         */
+        PreviewInputKindEnum: "WASTAGE" | "ADJUSTMENT";
+        PreviewInputRequest: {
+            /** Format: uuid */
+            outlet: string;
+            /** Format: uuid */
+            ingredient: string;
+            /** Format: decimal */
+            quantity: string;
+            uom: string;
+            /** @default WASTAGE */
+            kind: components["schemas"]["PreviewInputKindEnum"];
+        };
+        PreviewLine: {
+            /** Format: uuid */
+            readonly order_item: string;
+            readonly name: string;
+            readonly variant_name: string;
+            /** Format: decimal */
+            readonly quantity: string;
+            /** Format: decimal */
+            readonly unit_price: string;
+            /** Format: decimal */
+            readonly gross: string;
+            /** Format: decimal */
+            readonly line_discount: string;
+            /** Format: decimal */
+            readonly order_discount: string;
+            /** Format: decimal */
+            readonly taxable: string;
+            /** Format: decimal */
+            readonly tax: string;
+            /** Format: decimal */
+            readonly total: string;
+        };
+        Profile: {
+            readonly legal_name: string;
+            readonly brand_name: string;
+            /** Format: uri */
+            readonly logo_url: string;
+            readonly brand_color: string;
+            readonly gstin: string;
+            readonly state_code: string;
+            readonly address: string;
+            readonly city: string;
+            readonly pincode: string;
+            readonly fssai_no: string;
+            readonly phone: string;
+            /** Format: email */
+            readonly email: string;
+            readonly currency: string;
+            readonly timezone: string;
+            readonly placeholder_fields: unknown;
+            readonly tax_verified: boolean;
+            /** Format: date-time */
+            readonly tax_verified_at: string | null;
+            readonly version: number;
+        };
+        ReasonApprovalRequest: {
+            reason: string;
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        Receipt: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            supplier_name: string;
+            supplier_invoice_no?: string;
+            /** Format: date */
+            invoice_date?: string | null;
+            notes?: string;
+            /** Format: decimal */
+            taxable_total?: string;
+            /** Format: decimal */
+            tax_total?: string;
+            /** Format: decimal */
+            total?: string;
+            /** Format: date */
+            business_date: string;
+            readonly created_by_name: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly lines: components["schemas"]["ReceiptLineOut"][];
+        };
+        ReceiptInputRequest: {
+            /** Format: uuid */
+            outlet: string;
+            supplier_name: string;
+            /** @default  */
+            supplier_invoice_no: string;
+            /** Format: date */
+            invoice_date?: string | null;
+            /** @default  */
+            notes: string;
+            lines: components["schemas"]["StockLineRequest"][];
+        };
+        ReceiptLineOut: {
+            readonly line_no: number;
+            /** Format: uuid */
+            readonly ingredient: string;
+            readonly ingredient_name: string;
+            /** Format: decimal */
+            readonly quantity: string;
+            readonly uom: string;
+            /** Format: decimal */
+            readonly base_quantity: string;
+            readonly base_uom: string;
+            /** Format: decimal */
+            readonly rate: string;
+            /** Format: decimal */
+            readonly unit_cost: string;
+            /** Format: decimal */
+            readonly gst_pct: string;
+            /** Format: decimal */
+            readonly taxable_value: string;
+            /** Format: decimal */
+            readonly tax_amount: string;
+            /** Format: decimal */
+            readonly total: string;
+        };
+        Recipe: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly menu_item: string;
+            readonly menu_item_name: string;
+            /** Format: uuid */
+            readonly variant: string | null;
+            readonly variant_name: string;
+            /** Format: decimal */
+            yield_qty?: string;
+            notes?: string;
+            is_active?: boolean;
+            version?: number;
+            readonly lines: components["schemas"]["RecipeLine"][];
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        RecipeLine: {
+            /** Format: uuid */
+            ingredient: string;
+            readonly ingredient_name: string;
+            /** Format: decimal */
+            quantity: string;
+            uom: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            wastage_pct: string;
+            /**
+             * Format: decimal
+             * @description Per portion, in the ingredient's base unit, incl. wastage
+             */
+            readonly base_quantity: string;
+            readonly base_uom: string;
+        };
+        RecipeLineRequest: {
+            /** Format: uuid */
+            ingredient: string;
+            /** Format: decimal */
+            quantity: string;
+            uom: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            wastage_pct: string;
+        };
+        RecipeWriteRequest: {
+            /** Format: uuid */
+            menu_item: string;
+            /** Format: uuid */
+            variant?: string | null;
+            /**
+             * Format: decimal
+             * @default 1.000
+             */
+            yield_qty: string;
+            notes?: string;
+            lines: components["schemas"]["RecipeLineRequest"][];
+        };
+        /**
+         * @description * `REGULAR` - Regular (tax invoice with GST)
+         *     * `COMPOSITION` - Composition (bill of supply, no GST charged)
+         *     * `UNREGISTERED` - Not registered for GST
+         * @enum {string}
+         */
+        RegistrationTypeEnum: "REGULAR" | "COMPOSITION" | "UNREGISTERED";
+        Report: {
+            report: string;
+            code: string;
+            title: string;
+            outlet_name: string;
+            /** Format: date */
+            date_from: string | null;
+            /** Format: date */
+            date_to: string | null;
+            columns: components["schemas"]["Column"][];
+            rows: {
+                [key: string]: unknown;
+            }[];
+            totals: {
+                [key: string]: string;
+            } | null;
+            summary: components["schemas"]["SummaryLine"][];
+            notes: string[];
+            row_count: number;
+            page: number;
+            page_size: number;
+        };
+        /**
+         * @description * `OWNER` - Owner
+         *     * `ADMIN` - Admin
+         *     * `MANAGER` - Manager
+         *     * `CASHIER` - Cashier
+         *     * `KITCHEN` - Kitchen
+         *     * `WAITER` - Waiter
+         *     * `INVENTORY` - Inventory
+         * @enum {string}
+         */
+        RoleEnum: "OWNER" | "ADMIN" | "MANAGER" | "CASHIER" | "KITCHEN" | "WAITER" | "INVENTORY";
+        /**
+         * @description * `NONE` - No rounding
+         *     * `0.50` - Nearest 50 paise
+         *     * `1.00` - Nearest rupee
+         * @enum {string}
+         */
+        RoundingEnum: "NONE" | "0.50" | "1.00";
+        Sales: {
+            /** Format: decimal */
+            gross: string;
+            /** Format: decimal */
+            discounts: string;
+            /** Format: decimal */
+            complimentary: string;
+            /** Format: decimal */
+            net: string;
+            /** Format: decimal */
+            tax: string;
+            /** Format: decimal */
+            service_charge: string;
+            /** Format: decimal */
+            round_off: string;
+            /** Format: decimal */
+            total_billed: string;
+            /** Format: decimal */
+            outstanding: string;
+            /** Format: decimal */
+            aov: string;
+            invoices: number;
+            paid_invoices: number;
+            outstanding_count: number;
+        };
+        Seller: {
+            readonly legal_name: string;
+            readonly brand_name: string;
+            readonly gstin: string;
+            readonly fssai_no: string;
+            readonly address: string;
+            readonly city: string;
+            readonly pincode: string;
+            readonly state_code: string;
+            readonly phone: string;
+            readonly email: string;
+            readonly logo_url: string;
+        };
+        SendRequest: {
+            version?: number | null;
+            /**
+             * @description After 409 insufficient_stock: sell anyway (manager permission or PIN)
+             * @default false
+             */
+            allow_negative_stock: boolean;
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        SessionTotals: {
+            /** Format: decimal */
+            readonly opening_cash: string;
+            /** Format: decimal */
+            readonly pay_ins: string;
+            /** Format: decimal */
+            readonly pay_outs: string;
+            readonly payment_count: number;
+            /** Format: decimal */
+            readonly cash_payments: string;
+            /** Format: decimal */
+            readonly cash_refunds: string;
+            /**
+             * Format: decimal
+             * @description Opening + cash payments - cash refunds + pay-ins - pay-outs
+             */
+            readonly expected_cash: string;
+            readonly by_method: components["schemas"]["MethodTotal"][];
+        };
+        /**
+         * @description * `01` - 01 - Jammu and Kashmir
+         *     * `02` - 02 - Himachal Pradesh
+         *     * `03` - 03 - Punjab
+         *     * `04` - 04 - Chandigarh
+         *     * `05` - 05 - Uttarakhand
+         *     * `06` - 06 - Haryana
+         *     * `07` - 07 - Delhi
+         *     * `08` - 08 - Rajasthan
+         *     * `09` - 09 - Uttar Pradesh
+         *     * `10` - 10 - Bihar
+         *     * `11` - 11 - Sikkim
+         *     * `12` - 12 - Arunachal Pradesh
+         *     * `13` - 13 - Nagaland
+         *     * `14` - 14 - Manipur
+         *     * `15` - 15 - Mizoram
+         *     * `16` - 16 - Tripura
+         *     * `17` - 17 - Meghalaya
+         *     * `18` - 18 - Assam
+         *     * `19` - 19 - West Bengal
+         *     * `20` - 20 - Jharkhand
+         *     * `21` - 21 - Odisha
+         *     * `22` - 22 - Chhattisgarh
+         *     * `23` - 23 - Madhya Pradesh
+         *     * `24` - 24 - Gujarat
+         *     * `26` - 26 - Dadra and Nagar Haveli and Daman and Diu
+         *     * `27` - 27 - Maharashtra
+         *     * `29` - 29 - Karnataka
+         *     * `30` - 30 - Goa
+         *     * `31` - 31 - Lakshadweep
+         *     * `32` - 32 - Kerala
+         *     * `33` - 33 - Tamil Nadu
+         *     * `34` - 34 - Puducherry
+         *     * `35` - 35 - Andaman and Nicobar Islands
+         *     * `36` - 36 - Telangana
+         *     * `37` - 37 - Andhra Pradesh
+         *     * `38` - 38 - Ladakh
+         *     * `97` - 97 - Other Territory
+         * @enum {string}
+         */
+        StateCodeEnum: "01" | "02" | "03" | "04" | "05" | "06" | "07" | 8 | 9 | "10" | "11" | "12" | "13" | "14" | "15" | "16" | "17" | "18" | "19" | "20" | "21" | "22" | "23" | "24" | "26" | "27" | "29" | "30" | "31" | "32" | "33" | "34" | "35" | "36" | "37" | "38" | "97";
+        /**
+         * @description * `FREE` - FREE
+         *     * `OCCUPIED` - OCCUPIED
+         *     * `BILL_PRINTED` - BILL_PRINTED
+         * @enum {string}
+         */
+        StateEnum: "FREE" | "OCCUPIED" | "BILL_PRINTED";
+        Station: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            readonly name: string;
+            /** @default false */
+            readonly is_default: boolean;
+            readonly sort_order: number;
+            /** @default true */
+            readonly is_active: boolean;
+            readonly version: number;
+        };
+        StatusCount: {
+            status: string;
+            count: number;
+        };
+        /**
+         * @description * `OPEN` - Counting
+         *     * `POSTED` - Posted
+         *     * `CANCELLED` - Cancelled
+         * @enum {string}
+         */
+        StockCountStatusEnum: "OPEN" | "POSTED" | "CANCELLED";
+        StockLineRequest: {
+            /** Format: uuid */
+            ingredient: string;
+            /** Format: decimal */
+            quantity: string;
+            /** @description Default: the base unit */
+            uom?: string | null;
+            /**
+             * Format: decimal
+             * @description Cost per unit typed, excluding GST
+             * @default 0.000000
+             */
+            rate: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            gst_pct: string;
+        };
+        StockRow: {
+            /** Format: uuid */
+            readonly ingredient: string;
+            readonly name: string;
+            readonly category: string;
+            readonly base_uom: string;
+            readonly purchase_uom: string | null;
+            readonly is_active: boolean;
+            /** Format: decimal */
+            readonly on_hand: string;
+            /** Format: decimal */
+            readonly avg_cost: string;
+            /**
+             * @description Given the *incoming* primitive data, return the value for this field
+             *     that should be validated and transformed to a native value.
+             */
+            readonly value: string;
+            /** Format: decimal */
+            readonly reorder_level: string;
+            /** Format: decimal */
+            readonly critical_level: string;
+            readonly stock_status: components["schemas"]["StockStatusEnum"];
+        };
+        /**
+         * @description * `NEGATIVE` - NEGATIVE
+         *     * `CRITICAL` - CRITICAL
+         *     * `LOW` - LOW
+         *     * `OK` - OK
+         * @enum {string}
+         */
+        StockStatusEnum: "NEGATIVE" | "CRITICAL" | "LOW" | "OK";
+        StockSummary: {
+            readonly ingredients: number;
+            readonly negative: number;
+            readonly critical: number;
+            readonly low: number;
+            readonly ok: number;
+            /** Format: decimal */
+            readonly stock_value: string;
+            readonly cost_missing: number;
+            readonly alerts: components["schemas"]["StockRow"][];
+        };
+        SummaryLine: {
+            label: string;
+            value: string;
+            basis: string;
+        };
+        Table: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly area: string | null;
+            readonly code: string;
+            readonly seats: number;
+            readonly sort_order: number;
+            readonly is_active: boolean;
+            readonly version: number;
+        };
+        TaxCategory: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly name: string;
+            readonly hsn_sac: string;
+            readonly description: string;
+            readonly is_template: boolean;
+            readonly template_note: string;
+            readonly is_active: boolean;
+            readonly current_rate: components["schemas"]["TaxRate"] | null;
+            readonly rates: components["schemas"]["TaxRate"][];
+            readonly version: number;
+        };
+        /**
+         * @description * `CGST` - CGST
+         *     * `SGST` - SGST
+         *     * `IGST` - IGST
+         *     * `CESS` - Cess
+         * @enum {string}
+         */
+        TaxComponentEnum: "CGST" | "SGST" | "IGST" | "CESS";
+        TaxConfiguration: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string | null;
+            readonly registration_type: components["schemas"]["RegistrationTypeEnum"];
+            readonly prices_include_tax: boolean;
+            /** Format: date */
+            readonly effective_from: string;
+            /** Format: date */
+            readonly effective_to: string | null;
+            /** @description What the printed bill is called under this configuration. */
+            readonly document_title: string;
+        };
+        TaxRate: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: decimal */
+            readonly cgst: string;
+            /** Format: decimal */
+            readonly sgst: string;
+            /** Format: decimal */
+            readonly igst: string;
+            /** Format: decimal */
+            readonly cess: string;
+            /** Format: date */
+            readonly effective_from: string;
+            /** Format: date */
+            readonly effective_to: string | null;
+        };
+        TaxRateCreateRequest: {
+            /** Format: decimal */
+            cgst: string;
+            /** Format: decimal */
+            sgst: string;
+            /** Format: decimal */
+            igst: string;
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            cess: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+            /** @default false */
+            close_previous: boolean;
+        };
+        TaxRow: {
+            readonly component: components["schemas"]["TaxComponentEnum"];
+            /** Format: decimal */
+            readonly rate: string;
+            /** Format: decimal */
+            readonly taxable: string;
+            /** Format: decimal */
+            readonly amount: string;
+        };
+        TaxVerificationRequest: {
+            verified: boolean;
+        };
+        Tenant: {
+            name: string;
+            slug: string;
+        };
+        TenantContext: {
+            tenant: components["schemas"]["Tenant"];
+            branding: components["schemas"]["Branding"];
+        };
+        TenderRequest: {
+            method: components["schemas"]["PaymentMethodEnum"];
+            /** Format: decimal */
+            amount: string;
+            /**
+             * Format: decimal
+             * @description Cash only: what the guest handed over
+             */
+            tendered?: string | null;
+            /** @default  */
+            reference: string;
+            /** @default  */
+            note: string;
+        };
+        Ticket: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly order: string;
+            readonly order_no: number | null;
+            readonly order_type: string;
+            readonly order_notes: string;
+            readonly customer_name: string;
+            readonly table_code: string | null;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly station: string;
+            readonly station_name: string;
+            readonly kot_no: number;
+            readonly kind: components["schemas"]["TicketKindEnum"];
+            readonly status: components["schemas"]["TicketStatusEnum"];
+            readonly printed_count: number;
+            readonly sent_by: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly preparing_at: string | null;
+            /** Format: date-time */
+            readonly ready_at: string | null;
+            /** Format: date-time */
+            readonly done_at: string | null;
+            readonly lines: components["schemas"]["TicketLine"][];
+        };
+        /**
+         * @description * `NEW` - New
+         *     * `CANCEL` - Cancel
+         * @enum {string}
+         */
+        TicketKindEnum: "NEW" | "CANCEL";
+        TicketLine: {
+            readonly name: string;
+            readonly variant_name: string;
+            readonly modifiers: components["schemas"]["ModifierChoice"][];
+            /** Format: decimal */
+            readonly quantity: string;
+            readonly notes: string;
+            /** @description On a NEW ticket: the line was cancelled later (strike it through). */
+            readonly cancelled: boolean;
+        };
+        TicketPrint: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly order: string;
+            readonly order_no: number | null;
+            readonly order_type: string;
+            readonly order_notes: string;
+            readonly customer_name: string;
+            readonly table_code: string | null;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly station: string;
+            readonly station_name: string;
+            readonly kot_no: number;
+            readonly kind: components["schemas"]["TicketKindEnum"];
+            readonly status: components["schemas"]["TicketStatusEnum"];
+            readonly printed_count: number;
+            readonly sent_by: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly preparing_at: string | null;
+            /** Format: date-time */
+            readonly ready_at: string | null;
+            /** Format: date-time */
+            readonly done_at: string | null;
+            readonly lines: components["schemas"]["TicketLine"][];
+            readonly reprint: boolean;
+            readonly outlet_name: string;
+        };
+        /**
+         * @description * `NEW` - New
+         *     * `PREPARING` - Preparing
+         *     * `READY` - Ready
+         *     * `DONE` - Done
+         * @enum {string}
+         */
+        TicketStatusEnum: "NEW" | "PREPARING" | "READY" | "DONE";
+        TicketStatusRequest: {
+            status: components["schemas"]["TicketStatusTargetEnum"];
+        };
+        /**
+         * @description * `PREPARING` - Preparing
+         *     * `READY` - Ready
+         *     * `DONE` - Done
+         * @enum {string}
+         */
+        TicketStatusTargetEnum: "PREPARING" | "READY" | "DONE";
+        TicketSummary: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly kot_no: number;
+            readonly kind: components["schemas"]["TicketKindEnum"];
+            readonly status: components["schemas"]["TicketStatusEnum"];
+            readonly station_name: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `ACCEPTED` - ACCEPTED
+         *     * `PREPARING` - PREPARING
+         *     * `READY` - READY
+         *     * `SERVED` - SERVED
+         * @enum {string}
+         */
+        ToEnum: "ACCEPTED" | "PREPARING" | "READY" | "SERVED";
+        TopItem: {
+            name: string;
+            /** Format: decimal */
+            quantity: string;
+            /** Format: decimal */
+            net: string;
+        };
+        TransitionRequest: {
+            to: components["schemas"]["ToEnum"];
+        };
+        Unit: {
+            /** Format: uuid */
+            readonly public_id: string;
+            code: string;
+            name?: string;
+            dimension: components["schemas"]["DimensionEnum"];
+            /** Format: decimal */
+            factor?: string | null;
+            readonly is_system: boolean;
+        };
+        UnitRequest: {
+            code: string;
+            name?: string;
+            dimension: components["schemas"]["DimensionEnum"];
+            /** Format: decimal */
+            factor?: string | null;
+        };
+        User: {
+            /** Format: uuid */
+            public_id: string;
+            /** Format: email */
+            email: string;
+            full_name: string;
+        };
+        Variant: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly name: string;
+            /** Format: decimal */
+            readonly price: string;
+            readonly is_default: boolean;
+            readonly sort_order: number;
+        };
+        VariantInputRequest: {
+            /** Format: uuid */
+            public_id?: string | null;
+            name: string;
+            /** Format: decimal */
+            price: string;
+            /** @default false */
+            is_default: boolean;
+        };
+        VoidInvoiceRequest: {
+            reason: string;
+            approval?: components["schemas"]["ApprovalRequest"];
+            /** @default REBILL */
+            then: components["schemas"]["AfterVoidEnum"];
+            /**
+             * @description With then=END after cooking: for wastage
+             * @default true
+             */
+            food_made: boolean;
+        };
+        VoidRequest: {
+            reason: string;
+            /** @description True: the food was cooked (stock -> wastage) */
+            food_made: boolean;
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        Wastage: {
+            /** Format: uuid */
+            readonly public_id: string;
+            /** Format: uuid */
+            readonly outlet: string;
+            /** Format: uuid */
+            readonly ingredient: string;
+            readonly ingredient_name: string;
+            /** Format: decimal */
+            quantity: string;
+            readonly uom: string;
+            /** Format: decimal */
+            base_quantity: string;
+            readonly base_uom: string;
+            reason: components["schemas"]["WastageReasonEnum"];
+            note?: string;
+            /** Format: decimal */
+            unit_cost?: string;
+            /** Format: decimal */
+            value?: string;
+            /** Format: date */
+            business_date: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        WastageInputRequest: {
+            /** Format: uuid */
+            outlet: string;
+            /** Format: uuid */
+            ingredient: string;
+            /** Format: decimal */
+            quantity: string;
+            uom?: string | null;
+            reason: components["schemas"]["WastageReasonEnum"];
+            /** @default  */
+            note: string;
+            approval?: components["schemas"]["ApprovalRequest"];
+        };
+        /**
+         * @description * `EXPIRED` - Expired
+         *     * `SPOILED` - Spoiled
+         *     * `PREP_ERROR` - Preparation error
+         *     * `RETURNED` - Returned by guest
+         *     * `OTHER` - Other
+         * @enum {string}
+         */
+        WastageReasonEnum: "EXPIRED" | "SPOILED" | "PREP_ERROR" | "RETURNED" | "OTHER";
     };
     responses: never;
     parameters: never;
@@ -26,4 +5308,3815 @@ export interface components {
     pathItems: never;
 }
 export type $defs = Record<string, never>;
-export type operations = Record<string, never>;
+export interface operations {
+    approvals_approvers_list: {
+        parameters: {
+            query: {
+                /** @description Outlet public_id */
+                outlet: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description e.g. billing.void */
+                permission: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedApproverList"];
+                };
+            };
+        };
+    };
+    areas_list: {
+        parameters: {
+            query?: {
+                /** @description Outlet public_id */
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAreaList"];
+                };
+            };
+        };
+    };
+    areas_create: {
+        parameters: {
+            query?: {
+                /** @description Outlet public_id */
+                outlet?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Area"];
+                };
+            };
+        };
+    };
+    areas_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Area"];
+                };
+            };
+        };
+    };
+    areas_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAreaUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Area"];
+                };
+            };
+        };
+    };
+    audit_events_list: {
+        parameters: {
+            query?: {
+                /** @description Exact action code, e.g. auth.login */
+                action?: string;
+                /** @description The pagination cursor value. */
+                cursor?: string;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                target_id?: string;
+                target_type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAuditEventList"];
+                };
+            };
+        };
+    };
+    auth_csrf_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Csrf"];
+                };
+            };
+        };
+    };
+    auth_login_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Me"];
+                };
+            };
+            /** @description Error envelope (ErrorResponse) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_logout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_me_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Me"];
+                };
+            };
+            /** @description Error envelope (ErrorResponse) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_password_change_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordChangeRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_password_reset_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordResetRequestRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_password_reset_confirm_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordResetConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    auth_pin_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PinSetRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error envelope (ErrorResponse) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cash_sessions_list: {
+        parameters: {
+            query?: {
+                business_date?: string;
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description OPEN or CLOSED */
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCashierSessionList"];
+                };
+            };
+        };
+    };
+    cash_sessions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenSessionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CashierSession"];
+                };
+            };
+        };
+    };
+    cash_sessions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CashierSession"];
+                };
+            };
+        };
+    };
+    cash_sessions_close_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CloseSessionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CashierSession"];
+                };
+            };
+        };
+    };
+    cash_sessions_movements_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MovementRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CashierSession"];
+                };
+            };
+        };
+    };
+    cash_sessions_current_retrieve: {
+        parameters: {
+            query: {
+                outlet: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurrentSession"];
+                };
+            };
+        };
+    };
+    credit_notes_list: {
+        parameters: {
+            query?: {
+                business_date?: string;
+                /** @description An invoice's public id */
+                invoice?: string;
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description Part of the credit note number */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCreditNoteSummaryList"];
+                };
+            };
+        };
+    };
+    credit_notes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditNote"];
+                };
+            };
+        };
+    };
+    credit_notes_print_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditNotePrint"];
+                };
+            };
+        };
+    };
+    dashboard_retrieve: {
+        parameters: {
+            query: {
+                outlet: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dashboard"];
+                };
+            };
+        };
+    };
+    day_end_retrieve: {
+        parameters: {
+            query: {
+                date?: string;
+                outlet: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DayEnd"];
+                };
+            };
+        };
+    };
+    day_end_close_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DayCloseRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DayEnd"];
+                };
+            };
+        };
+    };
+    day_end_print_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DayPrintRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DayEnd"];
+                };
+            };
+        };
+    };
+    floor_retrieve: {
+        parameters: {
+            query: {
+                outlet: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Floor"];
+                };
+            };
+        };
+    };
+    inventory_adjustments_list: {
+        parameters: {
+            query?: {
+                business_date?: string;
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAdjustmentList"];
+                };
+            };
+        };
+    };
+    inventory_adjustments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdjustmentInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Adjustment"];
+                };
+            };
+        };
+    };
+    inventory_counts_list: {
+        parameters: {
+            query?: {
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCountSummaryList"];
+                };
+            };
+        };
+    };
+    inventory_counts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CountStartRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Count"];
+                };
+            };
+        };
+    };
+    inventory_counts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Count"];
+                };
+            };
+        };
+    };
+    inventory_counts_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Count"];
+                };
+            };
+        };
+    };
+    inventory_counts_entries_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CountEntriesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Count"];
+                };
+            };
+        };
+    };
+    inventory_counts_post_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CountPostRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Count"];
+                };
+            };
+        };
+    };
+    inventory_ingredients_list: {
+        parameters: {
+            query?: {
+                /** @description true (default), false or all */
+                active?: string;
+                category?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedIngredientList"];
+                };
+            };
+        };
+    };
+    inventory_ingredients_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IngredientWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ingredient"];
+                };
+            };
+        };
+    };
+    inventory_ingredients_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ingredient"];
+                };
+            };
+        };
+    };
+    inventory_ingredients_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedIngredientPatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ingredient"];
+                };
+            };
+        };
+    };
+    inventory_ingredients_levels_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LevelsInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ingredient"];
+                };
+            };
+        };
+    };
+    inventory_modifier_recipes_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedModifierRecipeList"];
+                };
+            };
+        };
+    };
+    inventory_modifier_recipes_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModifierRecipeInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModifierRecipe"];
+                };
+            };
+        };
+    };
+    inventory_movements_list: {
+        parameters: {
+            query?: {
+                business_date?: string;
+                /** @description The pagination cursor value. */
+                cursor?: string;
+                ingredient?: string;
+                outlet?: string;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description A document's public id */
+                reference?: string;
+                /** @description A movement type or a comma list */
+                type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMovementList"];
+                };
+            };
+        };
+    };
+    inventory_opening_stock_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpeningInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpeningResult"];
+                };
+            };
+        };
+    };
+    inventory_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Preview"];
+                };
+            };
+        };
+    };
+    inventory_receipts_list: {
+        parameters: {
+            query?: {
+                business_date?: string;
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedReceiptList"];
+                };
+            };
+        };
+    };
+    inventory_receipts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReceiptInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+        };
+    };
+    inventory_receipts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+        };
+    };
+    inventory_recipe_coverage_retrieve: {
+        parameters: {
+            query?: {
+                /** @description Business date YYYY-MM-DD */
+                from?: string;
+                outlet?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Coverage"];
+                };
+            };
+        };
+    };
+    inventory_recipes_list: {
+        parameters: {
+            query?: {
+                /** @description true (default), false or all */
+                active?: string;
+                menu_item?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRecipeList"];
+                };
+            };
+        };
+    };
+    inventory_recipes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecipeWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recipe"];
+                };
+            };
+        };
+    };
+    inventory_recipes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recipe"];
+                };
+            };
+        };
+    };
+    inventory_recipes_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRecipePatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recipe"];
+                };
+            };
+        };
+    };
+    inventory_stock_list: {
+        parameters: {
+            query: {
+                category?: string;
+                outlet: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                search?: string;
+                /** @description all, low, negative, critical, ok */
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStockRowList"];
+                };
+            };
+        };
+    };
+    inventory_stock_summary_retrieve: {
+        parameters: {
+            query: {
+                outlet: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockSummary"];
+                };
+            };
+        };
+    };
+    inventory_units_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedUnitList"];
+                };
+            };
+        };
+    };
+    inventory_units_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UnitRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Unit"];
+                };
+            };
+        };
+    };
+    inventory_wastage_list: {
+        parameters: {
+            query?: {
+                business_date?: string;
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedWastageList"];
+                };
+            };
+        };
+    };
+    inventory_wastage_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WastageInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Wastage"];
+                };
+            };
+        };
+    };
+    invoices_list: {
+        parameters: {
+            query?: {
+                business_date?: string;
+                /** @description An order's public id */
+                order?: string;
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description Part of the invoice number */
+                search?: string;
+                /** @description A status or a comma list */
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedInvoiceSummaryList"];
+                };
+            };
+        };
+    };
+    invoices_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invoice"];
+                };
+            };
+        };
+    };
+    invoices_credit_note_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreditRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditPreview"];
+                };
+            };
+        };
+    };
+    invoices_credit_notes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreditNoteIssueRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditNote"];
+                };
+            };
+        };
+    };
+    invoices_payments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentResult"];
+                };
+            };
+        };
+    };
+    invoices_print_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoicePrint"];
+                };
+            };
+        };
+    };
+    invoices_void_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidInvoiceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invoice"];
+                };
+            };
+        };
+    };
+    kitchen_tickets_list: {
+        parameters: {
+            query?: {
+                order?: string;
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                station?: string;
+                /** @description 'active' (default), 'all' or a list */
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTicketList"];
+                };
+            };
+        };
+    };
+    kitchen_tickets_print_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketPrint"];
+                };
+            };
+        };
+    };
+    kitchen_tickets_status_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ticket"];
+                };
+            };
+        };
+    };
+    members_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMemberList"];
+                };
+            };
+        };
+    };
+    members_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemberRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Member"];
+                };
+            };
+        };
+    };
+    members_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Member"];
+                };
+            };
+        };
+    };
+    members_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMemberUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Member"];
+                };
+            };
+        };
+    };
+    members_deactivate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Member"];
+                };
+            };
+        };
+    };
+    members_reactivate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Member"];
+                };
+            };
+        };
+    };
+    menu_categories_list: {
+        parameters: {
+            query?: {
+                include_inactive?: boolean;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCategoryList"];
+                };
+            };
+        };
+    };
+    menu_categories_create: {
+        parameters: {
+            query?: {
+                include_inactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    menu_categories_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    menu_categories_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCategoryUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryUpdateResult"];
+                };
+            };
+        };
+    };
+    menu_import_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ImportRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportResult"];
+                };
+            };
+        };
+    };
+    menu_items_list: {
+        parameters: {
+            query?: {
+                category?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description Name or short code */
+                search?: string;
+                status?: "active" | "all" | "inactive";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedItemList"];
+                };
+            };
+        };
+    };
+    menu_items_create: {
+        parameters: {
+            query?: {
+                category?: string;
+                /** @description Name or short code */
+                search?: string;
+                status?: "active" | "all" | "inactive";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Item"];
+                };
+            };
+        };
+    };
+    menu_items_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Item"];
+                };
+            };
+        };
+    };
+    menu_items_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedItemUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Item"];
+                };
+            };
+        };
+    };
+    menu_items_availability_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAvailabilityRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Item"];
+                };
+            };
+        };
+    };
+    menu_items_outlets_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                outlet_id: string;
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOutletItemUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Item"];
+                };
+            };
+        };
+    };
+    menu_modifier_groups_list: {
+        parameters: {
+            query?: {
+                include_inactive?: boolean;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedModifierGroupList"];
+                };
+            };
+        };
+    };
+    menu_modifier_groups_create: {
+        parameters: {
+            query?: {
+                include_inactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModifierGroup"];
+                };
+            };
+        };
+    };
+    menu_modifier_groups_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModifierGroup"];
+                };
+            };
+        };
+    };
+    menu_modifier_groups_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedModifierGroupUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModifierGroup"];
+                };
+            };
+        };
+    };
+    menu_pos_menu_retrieve: {
+        parameters: {
+            query: {
+                outlet: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PosMenu"];
+                };
+            };
+            /** @description Not modified */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    orders_list: {
+        parameters: {
+            query?: {
+                business_date?: string;
+                on_hold?: boolean;
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description Order number */
+                search?: string;
+                /** @description A status, a comma list, 'open' or 'all' (default) */
+                status?: string;
+                table?: string;
+                type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedOrderSummaryList"];
+                };
+            };
+        };
+    };
+    orders_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderCreateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOrderUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_bill_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["BillRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillPreview"];
+                };
+            };
+        };
+    };
+    orders_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CancelRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_hold_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_invoice_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["IssueRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invoice"];
+                };
+            };
+        };
+    };
+    orders_items_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ItemsEditRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_items_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ItemCancelRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_move_table_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveTableRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_place_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SendRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_resume_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_send_kot_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SendRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransitionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    orders_void_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Order"];
+                };
+            };
+        };
+    };
+    outlets_list: {
+        parameters: {
+            query?: {
+                /** @description Needs settings.manage */
+                include_inactive?: boolean;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedOutletList"];
+                };
+            };
+        };
+    };
+    outlets_create: {
+        parameters: {
+            query?: {
+                /** @description Needs settings.manage */
+                include_inactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Outlet"];
+                };
+            };
+        };
+    };
+    outlets_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Outlet"];
+                };
+            };
+        };
+    };
+    outlets_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOutletUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutletUpdateResult"];
+                };
+            };
+        };
+    };
+    outlets_settings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutletSettings"];
+                };
+            };
+        };
+    };
+    outlets_settings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOutletSettingsUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutletSettings"];
+                };
+            };
+        };
+    };
+    payments_reverse_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonApprovalRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invoice"];
+                };
+            };
+        };
+    };
+    reports_cash_sessions_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_categories_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_consumption_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_daily_sales_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_exceptions_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_items_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_kitchen_timing_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_order_types_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_payments_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_stock_movements_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_stock_on_hand_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_tax_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    reports_wastage_retrieve: {
+        parameters: {
+            query: {
+                export?: "csv";
+                from?: string;
+                outlet: string;
+                page?: number;
+                page_size?: number;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Report"];
+                };
+            };
+        };
+    };
+    settings_go_live_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoLive"];
+                };
+            };
+        };
+    };
+    settings_invoice_series_list: {
+        parameters: {
+            query?: {
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedInvoiceSeriesList"];
+                };
+            };
+        };
+    };
+    settings_invoice_series_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedInvoiceSeriesUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceSeries"];
+                };
+            };
+        };
+    };
+    settings_profile_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Profile"];
+                };
+            };
+        };
+    };
+    settings_profile_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedProfileUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Profile"];
+                };
+            };
+        };
+    };
+    settings_tax_categories_list: {
+        parameters: {
+            query?: {
+                include_inactive?: boolean;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTaxCategoryList"];
+                };
+            };
+        };
+    };
+    settings_tax_categories_create: {
+        parameters: {
+            query?: {
+                include_inactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxCategory"];
+                };
+            };
+        };
+    };
+    settings_tax_categories_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxCategory"];
+                };
+            };
+        };
+    };
+    settings_tax_categories_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTaxCategoryUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxCategory"];
+                };
+            };
+        };
+    };
+    settings_tax_categories_rates_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxRateCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRate"];
+                };
+            };
+        };
+    };
+    settings_tax_configurations_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTaxConfigurationList"];
+                };
+            };
+        };
+    };
+    settings_tax_configurations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxConfiguration"];
+                };
+            };
+        };
+    };
+    settings_tax_configurations_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTaxConfigurationUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxConfiguration"];
+                };
+            };
+        };
+    };
+    settings_tax_rates_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTaxRateUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRate"];
+                };
+            };
+        };
+    };
+    settings_tax_verification_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxVerificationRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Profile"];
+                };
+            };
+        };
+    };
+    stations_list: {
+        parameters: {
+            query?: {
+                /** @description Outlet public_id */
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStationList"];
+                };
+            };
+        };
+    };
+    stations_create: {
+        parameters: {
+            query?: {
+                /** @description Outlet public_id */
+                outlet?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Station"];
+                };
+            };
+        };
+    };
+    stations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Station"];
+                };
+            };
+        };
+    };
+    stations_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedStationUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Station"];
+                };
+            };
+        };
+    };
+    tables_list: {
+        parameters: {
+            query?: {
+                /** @description Outlet public_id */
+                outlet?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTableList"];
+                };
+            };
+        };
+    };
+    tables_create: {
+        parameters: {
+            query?: {
+                /** @description Outlet public_id */
+                outlet?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Table"];
+                };
+            };
+        };
+    };
+    tables_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Table"];
+                };
+            };
+        };
+    };
+    tables_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTableUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Table"];
+                };
+            };
+        };
+    };
+    tenant_context_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantContext"];
+                };
+            };
+        };
+    };
+}
