@@ -1320,9 +1320,72 @@ Restaurant OS (`restaurant-saas`) is a multi-tenant restaurant management SaaS c
 
 **Git**
 - Branch: main
-- Commit: pending
-- Push: pending
-- Status: committing and pushing `memory.md` only.
+- Commit: `818667ab413ce7e8999e61208048d1ce48af181b` (`docs: update project memory after Docker services health check`)
+- Push: successful (`d216a65..818667a main -> main` on `https://github.com/rajvardhansinghchawda/Resturant-Mangement-Pragyan.git`)
+- Status: pushed cleanly.
 
 **Notes**
 - No workspace changes outside `memory.md`.
+
+### 2026-12-14 16:29
+
+**User Request**
+> Explain why Docker ports are not visible (`muje docker me ports kyu ni dikh re hai`), with no commit (`note: no commit plz`).
+
+**Exploration**
+- Read `docker-compose.yml` (lines 1–197) and `infra/proxy/Caddyfile` (lines 1–42).
+- Confirmed only `proxy` (`${PROXY_HTTP_PORT:-80}:80`) and `mailpit` (`${MAILPIT_UI_PORT:-8025}:8025`) define `ports:` host mappings; `backend`, `frontend`, `db`, `redis`, `storage`, `worker`, and `beat` stay on the internal Docker network (`docker-compose.yml` lines 8–9).
+
+**Work Done**
+- Explained why only `proxy` (`80`) and `mailpit` (`8025`) show host-published ports while the other containers remain internal behind Caddy reverse proxy.
+- Updated `memory.md` locally without committing or pushing (`note: no commit plz`).
+
+**Files Changed**
+- `memory.md`
+  - Updated `818667a` Git status and added the `2026-12-14 16:29` Docker ports Q&A entry.
+
+**Verification**
+- Verified directly from `docker-compose.yml` and `infra/proxy/Caddyfile` (and prior `docker compose ps -a` output). No code edits or commands run.
+
+**Response**
+- Explained in Hinglish that by design only `proxy` (port `80` -> forwards `Host` header + `/api/*` to `backend:8000` and `/*` to `frontend:3000`) and `mailpit` (port `8025`) publish host ports, keeping DB/Redis/SeaweedFS/backend/frontend internal for multi-tenant subdomain routing, cookie consistency, and isolation.
+
+**Git**
+- Branch: main (head `818667a`)
+- Commit: none (skipped per user's `no commit plz` request)
+- Push: none
+- Status: `memory.md` updated locally only.
+
+**Notes**
+- If host access to DB/Redis is ever needed for GUI tools, temporary `ports:` can be added under `db`/`redis` in `docker-compose.yml`, though `docker compose exec` is the standard workflow.
+
+### 2026-12-29 17:45
+
+**User Request**
+> Explain how much of the project is completed (`ye project kita complete huva hai batana muje`).
+
+**Exploration**
+- Checked `git status --short` (`M memory.md` from the Dec 14 `no commit` interaction), `git log -n 10 --oneline` (head `818667a`), `docs/sprints/` (`SPRINT_0.md`–`SPRINT_5.md`), `docs/pilot/` (`BACKUP_AND_RESTORE.md`, `PILOT_CHECKLIST.md`, `STAFF_GUIDE.md`), `apps/backend/apps/` (`shared/*` + `tenant/*`), `apps/frontend/app/(tenant)/`, and `Restaurant_OS_Phase1_Core_POS_Build_Plan.md` (lines 1–320).
+
+**Work Done**
+- Summarized current project completion status honestly across Phase 1 Core POS (Sprints 0–6 code & tests vs operational go-live tasks) and Phase 2 deferred modules.
+- Updated `memory.md`.
+
+**Files Changed**
+- `memory.md`
+  - Added the `2026-12-29 17:45` project completion summary entry.
+
+**Verification**
+- Verified directly from repository layout, `git log -n 10`, `docs/pilot/PILOT_CHECKLIST.md`, `Restaurant_OS_Phase1_Core_POS_Build_Plan.md`, and recorded Sprint 0–6 verification results in `memory.md`. No application code changed or test commands run.
+
+**Response**
+- Explained in Hinglish: Phase 1 Core POS code (all Sprints 0–6: foundation/Docker, multi-tenancy/RBAC/audit, setup/menu, orders/KOT, billing/GST/cash drawer, inventory/recipes, and reports/day-end/dashboard/pilot scripts) is built and committed (`5d3de10`); what remains is operational pilot go-live verification (real Desi Rasoi data/GST verification, printer/2-device/browser QA, production backup drill, GitHub CI confirmation, `SPRINT_6.md`/docs sync) plus items intentionally deferred to Phase 2 (Staff/Superadmin Web UI, image upload, POs/transfers/lots/FEFO, CRM/shifts/expenses, QR menu, WhatsApp, Zomato/Swiggy, payment gateway, offline sync).
+
+**Git**
+- Branch: main
+- Commit: pending
+- Push: pending
+- Status: committing and pushing `memory.md`.
+
+**Notes**
+- Also includes the uncommitted `2026-12-14 16:29` `memory.md` entry in this commit.
